@@ -25,6 +25,8 @@ def convert_to_local_time(dt):
 
 # create the app
 app = Flask(__name__)
+# Force UTF-8 for the entire application
+app.config['PREFERRED_URL_SCHEME'] = 'https'
 app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1,
                         x_host=1)  # needed for url_for to generate with https
 # setup a secret key, required by sessions
@@ -34,7 +36,13 @@ app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL")
 app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
     "pool_recycle": 300,
     "pool_pre_ping": True,
+    "connect_args": {
+        "client_encoding": "utf8",
+        "options": "-c client_encoding=utf8"
+    }
 }
+# Force UTF-8 encoding for all responses
+app.config['JSON_AS_ASCII'] = False
 # initialize the app with the extension
 db.init_app(app)
 
@@ -56,6 +64,15 @@ login_manager.login_message_category = 'warning'
 def load_user(user_id):
     """Load user by ID for Flask-Login"""
     return models.User.query.get(int(user_id))
+
+
+# Force UTF-8 encoding for all responses
+@app.after_request
+def after_request(response):
+    """Ensure UTF-8 encoding in response headers"""
+    if response.content_type and 'text/html' in response.content_type:
+        response.headers['Content-Type'] = 'text/html; charset=utf-8'
+    return response
 
 
 # Decorator để kiểm tra admin
