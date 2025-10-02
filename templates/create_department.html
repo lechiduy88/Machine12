@@ -10,7 +10,7 @@
                 <h4 class="mb-0"><i class="fas fa-building me-2"></i>Tạo Bộ phận Mới</h4>
             </div>
             <div class="card-body">
-                <form method="POST" action="{{ url_for('create_department') }}">
+                <form method="POST" action="{{ url_for('create_department') }}" accept-charset="UTF-8">
                     <div class="mb-3">
                         <label for="code" class="form-label"><i class="fas fa-barcode me-2"></i>Mã bộ phận <span class="text-danger">*</span></label>
                         <input type="text" class="form-control" id="code" name="code" required>

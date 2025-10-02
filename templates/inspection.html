@@ -3,7 +3,7 @@
 {% block title %}Kiểm tra {{ equipment.code }} - {{ super() }}{% endblock %}
 
 {% block content %}
-<form method="POST" action="{{ url_for('submit_inspection') }}">
+<form method="POST" action="{{ url_for('submit_inspection') }}" accept-charset="UTF-8">
     <input type="hidden" name="equipment_id" value="{{ equipment.id }}">
 
     <!-- Equipment Information Card -->

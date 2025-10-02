@@ -101,7 +101,7 @@
             {% endif %}
             {% endwith %}
 
-            <form method="POST" action="{{ url_for('login') }}">
+            <form method="POST" action="{{ url_for('login') }}" accept-charset="UTF-8">
                 <div class="form-floating mb-3">
                     <input type="text" class="form-control" id="username" name="username" placeholder="Tên đăng nhập" required autofocus>
                     <label for="username"><i class="fas fa-user me-2"></i>Tên đăng nhập</label>
