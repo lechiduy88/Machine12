@@ -30,15 +30,18 @@ app.config['PREFERRED_URL_SCHEME'] = 'https'
 app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1,
                         x_host=1)  # needed for url_for to generate with https
 # setup a secret key, required by sessions
-app.secret_key = os.environ.get("SESSION_SECRET")
+# setup a secret key, required by sessions
+app.secret_key = os.environ.get("SESSION_SECRET") or "a secret key"
 # configure the database for PostgreSQL
-app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL")
+app.config["SQLALCHEMY_DATABASE_URI"] = (
+    "mssql+pyodbc://duy:Lechiduy2002!@192.168.20.7/MachineMaintenance?driver=ODBC+Driver+17+for+SQL+Server&charset=utf8"
+)
 app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
     "pool_recycle": 300,
     "pool_pre_ping": True,
     "connect_args": {
-        "client_encoding": "utf8",
-        "options": "-c client_encoding=utf8"
+        "CHARSET": "UTF8",
+        "autocommit": True
     }
 }
 # Force UTF-8 encoding for all responses
@@ -111,11 +114,11 @@ def generate_qr_code(equipment_code, equipment_id=None):
     try:
         import re
         from flask import request
-        
+
         # Sanitize equipment_code để tránh path traversal
         safe_code = re.sub(r'[^A-Za-z0-9._-]', '_', equipment_code)
         safe_code = os.path.basename(safe_code)
-        
+
         # Tạo URL đầy đủ đến trang kiểm tra thiết bị
         if equipment_id:
             # Sử dụng equipment_id để tạo URL kiểm tra
@@ -129,7 +132,7 @@ def generate_qr_code(equipment_code, equipment_id=None):
                 # Nếu không tìm thấy thiết bị, trả về None
                 print(f"Equipment not found for code: {equipment_code}")
                 return None
-        
+
         qr = qrcode.QRCode(
             version=1,
             error_correction=qrcode.constants.ERROR_CORRECT_L,
@@ -138,15 +141,15 @@ def generate_qr_code(equipment_code, equipment_id=None):
         )
         qr.add_data(inspection_url)
         qr.make(fit=True)
-        
+
         img = qr.make_image(fill_color="black", back_color="white")
-        
+
         filename = f"{safe_code}.png"
         filepath = os.path.join('static', 'qrcodes', filename)
-        
+
         os.makedirs(os.path.dirname(filepath), exist_ok=True)
         img.save(filepath)
-        
+
         print(f"Generated QR code for {equipment_code} -> {inspection_url}")
         return f"/static/qrcodes/{filename}"
     except Exception as e:
@@ -262,7 +265,7 @@ def index():
         else:
             # User không có bộ phận chỉ thấy loại máy global
             machine_types_query = machine_types_query.filter(models.MachineType.department_id.is_(None))
-    
+
     machine_types = machine_types_query.order_by(models.MachineType.name).all()
 
     return render_template('index.html',
@@ -860,7 +863,7 @@ def add_criteria():
             )
         else:
             machine_types_query = machine_types_query.filter(models.MachineType.department_id.is_(None))
-    
+
     machine_types = machine_types_query.order_by(models.MachineType.name).all()
     return render_template('add_criteria.html', machine_types=machine_types)
 
@@ -918,11 +921,11 @@ def api_equipment_by_machine_type(machine_type_id):
         machine_type = models.MachineType.query.get(machine_type_id)
         if not machine_type:
             return {'success': False, 'message': 'Loại máy không tồn tại!'}
-        
+
         if not current_user.is_admin():
             if machine_type.department_id != current_user.department_id and machine_type.department_id is not None:
                 return {'success': False, 'message': 'Bạn không có quyền xem thiết bị của loại máy này!'}
-        
+
         # Lọc thiết bị theo loại máy và phân quyền
         query = models.Equipment.query.filter_by(machine_type_id=machine_type_id)
         if not current_user.is_admin():
@@ -953,47 +956,52 @@ def api_equipment_by_machine_type(machine_type_id):
 def api_external_equipment_all():
     """API lấy tất cả thiết bị từ SQL Server database (ASTMB table)"""
     import pymssql
-    
+
     try:
         # Thông tin kết nối SQL Server
         server = '192.168.20.201'
         database = 'VPIC1_NEW'
         username = 'sa'
         password = 'dsc@123'
-        
+
         print(f"Đang kết nối SQL Server: {server}/{database}")
-        
-        # Kết nối đến SQL Server database
+
+        # Kết nối đến SQL Server database với charset UTF-8
         conn = pymssql.connect(
             server=server,
             user=username,
             password=password,
             database=database,
+            charset='UTF-8',  # Chỉ định charset UTF-8
             timeout=10,
             login_timeout=10
         )
-        
+
         cursor = conn.cursor(as_dict=True)
-        
+
         # Truy vấn dữ liệu từ bảng ASTMB: MB001 là mã máy, MB002 là tên máy
         cursor.execute("SELECT MB001, MB002 FROM ASTMB ORDER BY MB001")
-        
+
         results = []
         row_count = 0
         for row in cursor:
+            # Xử lý encoding cho dữ liệu từ SQL Server
+            code = row['MB001'].strip() if row['MB001'] else ''
+            name = row['MB002'].strip() if row['MB002'] else ''
+
             # Tạo ID duy nhất cho mỗi thiết bị từ SQL Server
             results.append({
                 'id': row_count + 1,  # ID tạm thời
-                'code': row['MB001'].strip() if row['MB001'] else '',
-                'name': row['MB002'].strip() if row['MB002'] else ''
+                'code': code,
+                'name': name
             })
             row_count += 1
-        
+
         cursor.close()
         conn.close()
-        
+
         print(f"Đã tải {row_count} thiết bị từ bảng ASTMB")
-        
+
         return {'success': True, 'external_equipments': results}
     except pymssql.Error as e:
         error_msg = f'Lỗi SQL Server: {str(e)}'
@@ -1011,7 +1019,7 @@ def api_get_all_machine_types():
     """API lấy loại máy theo phân quyền bộ phận"""
     try:
         query = models.MachineType.query
-        
+
         # Lọc theo phân quyền
         if not current_user.is_admin():
             if current_user.department_id:
@@ -1025,7 +1033,7 @@ def api_get_all_machine_types():
             else:
                 # User không có bộ phận chỉ thấy loại máy global
                 query = query.filter(models.MachineType.department_id.is_(None))
-        
+
         machine_types = query.order_by(models.MachineType.name).all()
         results = []
         for mt in machine_types:
@@ -1185,9 +1193,9 @@ def api_comprehensive_save():
                 current_equipments_query = current_equipments_query.filter_by(department_id=current_user.department_id)
             else:
                 current_equipments_query = current_equipments_query.filter_by(id=-1)  # Không có quyền
-        
+
         current_equipment_ids = [eq.id for eq in current_equipments_query.all()]
-        
+
         # Bước 2: Thiết bị cần loại bỏ khỏi loại máy này (có trong DB nhưng không có trong danh sách mới)
         equipments_to_remove = set(current_equipment_ids) - set(equipment_ids)
         for equipment_id in equipments_to_remove:
@@ -1197,7 +1205,7 @@ def api_comprehensive_save():
                 if not current_user.is_admin():
                     if not current_user.department_id or equipment.department_id != current_user.department_id:
                         continue
-                
+
                 # Loại bỏ khỏi loại máy (thiết bị vẫn tồn tại nhưng không thuộc loại máy nào)
                 equipment.machine_type_id = None
                 equipment.maintenance_cycle = None
@@ -1214,7 +1222,7 @@ def api_comprehensive_save():
                 # Thêm vào loại máy và cập nhật chu kỳ
                 equipment.machine_type_id = machine_type.id
                 equipment.maintenance_cycle = machine_type.maintenance_cycle
-                
+
                 # Tạo QR code cho thiết bị
                 qr_path = generate_qr_code(equipment.code, equipment.id)
                 if qr_path:
@@ -1226,68 +1234,74 @@ def api_comprehensive_save():
         for equipment_code in external_equipment_ids:
             if not equipment_code:
                 continue
-                
+
             # Kiểm tra xem thiết bị đã tồn tại chưa
             existing_equipment = models.Equipment.query.filter_by(
                 code=equipment_code).first()
-            
+
             if existing_equipment:
                 # Nếu thiết bị đã tồn tại, cập nhật machine_type và maintenance_cycle
                 # Kiểm tra quyền
                 if not current_user.is_admin():
                     if not current_user.department_id or existing_equipment.department_id != current_user.department_id:
                         continue
-                
+
                 existing_equipment.machine_type_id = machine_type.id
                 existing_equipment.maintenance_cycle = machine_type.maintenance_cycle
-                
+
                 # Tạo QR code nếu chưa có
                 if not existing_equipment.qr_code:
                     qr_path = generate_qr_code(existing_equipment.code, existing_equipment.id)
                     if qr_path:
                         existing_equipment.qr_code = qr_path
-                
+
                 updated_count += 1
             else:
                 # Lấy thông tin từ SQL Server để tạo thiết bị mới
-                import pymssql
+                import pyodbc
                 try:
-                    conn = pymssql.connect(
-                        server='192.168.20.201',
-                        user='sa',
-                        password='dsc@123',
-                        database='VPIC1_NEW',
-                        timeout=5
+                    conn_str = (
+                        f'DRIVER={{ODBC Driver 17 for SQL Server}};'
+                        f'SERVER=192.168.20.201;'
+                        f'DATABASE=VPIC1_NEW;'
+                        f'UID=sa;'
+                        f'PWD=dsc@123;'
+                        f'CHARSET=UTF8;'
                     )
-                    cursor = conn.cursor(as_dict=True)
-                    cursor.execute("SELECT MB001, MB002 FROM ASTMB WHERE MB001 = %s", (equipment_code,))
+                    conn = pyodbc.connect(conn_str, timeout=5)
+                    cursor = conn.cursor()
+                    cursor.execute("SELECT MB001, MB002 FROM ASTMB WHERE MB001 = ?", (equipment_code,))
                     row = cursor.fetchone()
                     cursor.close()
                     conn.close()
-                    
+
                     if row:
+                        # pyodbc tự động decode UTF-8 đúng cách
+                        code = row.MB001.strip() if row.MB001 else equipment_code
+                        name = row.MB002.strip() if row.MB002 else 'Thiết bị từ SQL Server'
+
                         # Tạo thiết bị mới
                         new_equipment = models.Equipment()
-                        new_equipment.code = row['MB001'].strip() if row['MB001'] else equipment_code
-                        new_equipment.name = row['MB002'].strip() if row['MB002'] else 'Thiết bị từ SQL Server'
+                        new_equipment.code = code
+                        new_equipment.name = name
                         new_equipment.machine_type_id = machine_type.id
                         new_equipment.maintenance_cycle = machine_type.maintenance_cycle
-                        
+
                         # Gán bộ phận cho thiết bị mới
                         if not current_user.is_admin():
                             new_equipment.department_id = current_user.department_id
                         else:
                             if machine_type.department_id:
                                 new_equipment.department_id = machine_type.department_id
-                        
+
                         db.session.add(new_equipment)
                         db.session.flush()
-                        
+
                         # Tạo QR code
                         qr_path = generate_qr_code(new_equipment.code, new_equipment.id)
                         if qr_path:
                             new_equipment.qr_code = qr_path
-                        
+
                         imported_count += 1
                 except Exception as e:
                     print(f"Lỗi khi import thiết bị {equipment_code}: {str(e)}")
@@ -1367,14 +1381,14 @@ def add_equipment():
 
             db.session.add(equipment)
             db.session.flush()  # Để lấy ID
-            
+
             # Tạo QR code cho thiết bị mới với đường dẫn kiểm tra
             qr_path = generate_qr_code(equipment.code, equipment.id)
             if qr_path:
                 equipment.qr_code = qr_path
             else:
                 print(f"Failed to generate QR code for equipment: {equipment.code}")
-            
+
             db.session.commit()
             flash('Đã thêm thiết bị thành công!', 'success')
             return redirect(url_for('index'))
@@ -1397,7 +1411,7 @@ def add_equipment():
             )
         else:
             machine_types_query = machine_types_query.filter(models.MachineType.department_id.is_(None))
-    
+
     machine_types = machine_types_query.order_by(models.MachineType.name).all()
     departments = models.Department.query.order_by(
         models.Department.name).all()
@@ -1565,18 +1579,18 @@ def get_criteria_by_machine_type_and_department(machine_type_id):
     """API để lấy hạng mục kiểm tra theo loại máy và bộ phận"""
     try:
         machine_type = models.MachineType.query.get_or_404(machine_type_id)
-        
+
         # Kiểm tra quyền truy cập
         if not current_user.is_admin():
             if machine_type.department_id != current_user.department_id and machine_type.department_id is not None:
                 return {
-                    'success': False, 
+                    'success': False,
                     'message': 'Bạn không có quyền xem hạng mục của loại máy này!'
                 }
-        
+
         # Lấy hạng mục kiểm tra của loại máy này
         criteria = machine_type.criteria.order_by(models.InspectionCriteria.order).all()
-        
+
         results = []
         for criterion in criteria:
             results.append({
@@ -1586,7 +1600,7 @@ def get_criteria_by_machine_type_and_department(machine_type_id):
                 'evaluation_method': criterion.evaluation_method,
                 'order': criterion.order or 0
             })
-        
+
         return {'success': True, 'criteria': results}
     except Exception as e:
         return {'success': False, 'message': f'Lỗi khi tải hạng mục: {str(e)}'}
@@ -1598,7 +1612,7 @@ def get_criteria_detail(criteria_id):
     """API để lấy chi tiết hạng mục kiểm tra"""
     try:
         criteria = models.InspectionCriteria.query.get_or_404(criteria_id)
-        
+
         return {
             'success': True,
             'criteria': {
@@ -1619,20 +1633,20 @@ def create_criteria_for_machine_type():
     """API để tạo hạng mục kiểm tra cho loại máy cụ thể"""
     try:
         data = request.get_json()
-        
+
         machine_type_id = data.get('machine_type_id')
         if not machine_type_id:
             return {'success': False, 'message': 'Thiếu thông tin loại máy!'}
-            
+
         machine_type = models.MachineType.query.get(machine_type_id)
         if not machine_type:
             return {'success': False, 'message': 'Loại máy không tồn tại!'}
-        
+
         # Kiểm tra quyền
         if not current_user.is_admin():
             if machine_type.department_id != current_user.department_id and machine_type.department_id is not None:
                 return {'success': False, 'message': 'Bạn không có quyền thêm hạng mục cho loại máy này!'}
-        
+
         # Tạo hạng mục kiểm tra mới
         criteria = models.InspectionCriteria()
         criteria.name = data.get('name', '').strip()
@@ -1640,16 +1654,16 @@ def create_criteria_for_machine_type():
         criteria.evaluation_method = data.get('evaluation_method', '').strip()
         criteria.order = int(data.get('order', 0))
         criteria.is_global = False
-        
+
         if not criteria.name or not criteria.evaluation_standard or not criteria.evaluation_method:
             return {'success': False, 'message': 'Vui lòng điền đầy đủ thông tin!'}
-        
+
         # Gán cho loại máy
         criteria.machine_types.append(machine_type)
-        
+
         db.session.add(criteria)
         db.session.commit()
-        
+
         return {'success': True, 'message': 'Đã thêm hạng mục thành công!'}
     except Exception as e:
         db.session.rollback()
@@ -1663,21 +1677,21 @@ def regenerate_all_qr_codes():
     try:
         equipments = models.Equipment.query.all()
         updated_count = 0
-        
+
         for equipment in equipments:
             # Tạo lại QR code với URL đầy đủ đến trang kiểm tra
             qr_path = generate_qr_code(equipment.code, equipment.id)
             if qr_path:
                 equipment.qr_code = qr_path
                 updated_count += 1
-        
+
         db.session.commit()
         flash(f'Đã cập nhật QR code cho {updated_count} thiết bị thành công!', 'success')
-        
+
     except Exception as e:
         db.session.rollback()
         flash(f'Lỗi khi cập nhật QR code: {str(e)}', 'error')
-    
+
     return redirect(url_for('index'))
 
 
@@ -1693,24 +1707,24 @@ def regenerate_qr_codes():
                 query = query.filter_by(department_id=current_user.department_id)
             else:
                 query = query.filter_by(id=-1)  # Không có quyền
-        
+
         equipments = query.all()
         updated_count = 0
-        
+
         for equipment in equipments:
             # Tạo lại QR code với URL đầy đủ đến trang kiểm tra
             qr_path = generate_qr_code(equipment.code, equipment.id)
             if qr_path:
                 equipment.qr_code = qr_path
                 updated_count += 1
-        
+
         db.session.commit()
         flash(f'Đã cập nhật QR code cho {updated_count} thiết bị thành công!', 'success')
-        
+
     except Exception as e:
         db.session.rollback()
         flash(f'Lỗi khi cập nhật QR code: {str(e)}', 'error')
-    
+
     return redirect(url_for('index'))
 
 
