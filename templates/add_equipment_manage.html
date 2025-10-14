@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Thêm Thiết bị{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h4 class="mb-0"><i class="fas fa-plus-circle me-2"></i>Thêm Thiết bị Mới</h4>
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Tên thiết bị <span class="text-danger">*</span></label>
+                    <input type="text" name="name" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Mã thiết bị <span class="text-danger">*</span></label>
+                    <input type="text" name="code" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Vị trí</label>
+                    <input type="text" name="location" class="form-control">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Hãng sản xuất</label>
+                    <input type="text" name="manufacturer" class="form-control">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Nước sản xuất</label>
+                    <input type="text" name="country" class="form-control">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Quy cách</label>
+                    <input type="text" name="specifications" class="form-control">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Mục đích sử dụng</label>
+                    <input type="text" name="purpose" class="form-control">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Ngày mua vào</label>
+                    <input type="text" name="usage_date" class="form-control" placeholder="VD: 01/2020">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Ngày sử dụng</label>
+                    <input type="text" name="start_date" class="form-control" placeholder="VD: 12/2020">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Bộ phận sử dụng</label>
+                <input type="text" name="department_usage" class="form-control">
+            </div>
+
+            {% if current_user.is_admin() %}
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Bộ phận quản lý</label>
+                    <select name="department_id" class="form-select">
+                        <option value="">Chọn bộ phận...</option>
+                        {% for dept in departments %}
+                        <option value="{{ dept.id }}">{{ dept.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            {% else %}
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle me-2"></i>
+                Thiết bị sẽ được tự động gán vào bộ phận: <strong>{{ current_user.department.name if current_user.department else 'Chưa có' }}</strong>
+            </div>
+            {% endif %}
+
+            <div class="mb-3">
+                <label class="form-label">Ghi chú</label>
+                <textarea name="notes" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save me-2"></i>Lưu
+                </button>
+                <a href="{{ url_for('manage_equipments') }}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Quay lại
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

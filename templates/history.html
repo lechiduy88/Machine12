@@ -13,7 +13,7 @@
     <div class="card-body">
         <form method="GET" action="{{ url_for('inspection_history') }}" accept-charset="UTF-8">
             <div class="row">
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <label for="equipment_code" class="form-label">
                         <i class="fas fa-cog me-1"></i>
                         Mã thiết bị
@@ -22,6 +22,14 @@
                            value="{{ equipment_code }}" placeholder="Nhập mã thiết bị...">
                 </div>
                 <div class="col-md-3">
+                    <label for="equipment_name" class="form-label">
+                        <i class="fas fa-tag me-1"></i>
+                        Tên thiết bị
+                    </label>
+                    <input type="text" class="form-control" id="equipment_name" name="equipment_name" 
+                           value="{{ equipment_name }}" placeholder="Nhập tên thiết bị...">
+                </div>
+                <div class="col-md-2">
                     <label for="start_date" class="form-label">
                         <i class="fas fa-calendar-alt me-1"></i>
                         Từ ngày
@@ -29,7 +37,7 @@
                     <input type="date" class="form-control" id="start_date" name="start_date" 
                            value="{{ start_date }}">
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-2">
                     <label for="end_date" class="form-label">
                         <i class="fas fa-calendar-alt me-1"></i>
                         Đến ngày
@@ -61,6 +69,9 @@
                     Kết quả tìm kiếm: {{ total_records }} bản ghi
                     {% if equipment_code %}
                         | Mã thiết bị: "{{ equipment_code }}"
+                    {% endif %}
+                    {% if equipment_name %}
+                        | Tên thiết bị: "{{ equipment_name }}"
                     {% endif %}
                     {% if start_date %}
                         | Từ: {{ start_date }}
@@ -174,7 +185,7 @@
         {% else %}
             <div class="text-center py-5">
                 <i class="fas fa-search fa-3x text-muted mb-3"></i>
-                {% if equipment_code or start_date or end_date %}
+                {% if equipment_code or equipment_name or start_date or end_date %}
                 <h5>Không tìm thấy kết quả</h5>
                 <p class="text-muted">Không có bản ghi nào phù hợp với tiêu chí tìm kiếm.</p>
                 <a href="{{ url_for('inspection_history') }}" class="btn btn-outline-primary me-2">

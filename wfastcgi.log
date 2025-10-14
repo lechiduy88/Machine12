@@ -1,0 +1,649 @@
+2025-10-07 11:18:24.882024: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-07 11:18:24.882024: wfastcgi.py 3.0.0 initialized
+2025-10-07 11:18:26.236945: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-07 11:18:26.236945: wfastcgi.py 3.0.0 initialized
+2025-10-07 11:19:31.595107: wfastcgi.py exiting because models.py has changed, matching .*((\.py)|(\.config))$
+2025-10-07 11:19:31.595107: Running on_exit tasks
+2025-10-07 11:19:31.597227: Running on_exit tasks
+2025-10-07 11:21:38.854170: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-07 11:21:38.854170: wfastcgi.py 3.0.0 initialized
+2025-10-07 11:21:40.155338: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-07 11:21:40.155338: wfastcgi.py 3.0.0 initialized
+2025-10-07 11:41:33.861934: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-07 11:41:33.861934: wfastcgi.py 3.0.0 initialized
+2025-10-07 11:41:33.863386: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-07 11:41:33.864555: wfastcgi.py 3.0.0 initialized
+2025-10-07 11:49:47.179919: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-07 11:49:47.179919: wfastcgi.py 3.0.0 initialized
+2025-10-07 11:49:47.200855: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-07 11:49:47.202156: wfastcgi.py 3.0.0 initialized
+2025-10-07 13:01:44.642491: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-07 13:01:44.642491: wfastcgi.py 3.0.0 initialized
+2025-10-07 13:01:46.402045: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-07 13:01:46.403060: wfastcgi.py 3.0.0 initialized
+2025-10-07 13:01:46.416590: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-07 13:01:46.417899: wfastcgi.py 3.0.0 initialized
+2025-10-07 13:01:46.422803: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-07 13:01:46.422803: wfastcgi.py 3.0.0 initialized
+2025-10-07 13:05:08.224091: wfastcgi.py exiting because main.py has changed, matching .*((\.py)|(\.config))$
+2025-10-07 13:05:08.224091: Running on_exit tasks
+2025-10-07 13:05:08.224091: Running on_exit tasks
+2025-10-07 13:05:08.224091: Running on_exit tasks
+2025-10-07 13:05:32.548609: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-07 13:05:32.548609: wfastcgi.py 3.0.0 initialized
+2025-10-07 13:05:34.071494: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-07 13:05:34.071494: wfastcgi.py 3.0.0 initialized
+2025-10-07 13:05:34.083150: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-07 13:05:34.083150: wfastcgi.py 3.0.0 initialized
+2025-10-07 13:05:34.084185: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-07 13:05:34.085214: wfastcgi.py 3.0.0 initialized
+2025-10-08 09:09:33.029278: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 09:09:33.030351: wfastcgi.py 3.0.0 initialized
+2025-10-08 09:09:46.364135: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 09:09:46.364135: wfastcgi.py 3.0.0 initialized
+2025-10-08 09:10:19.959282: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 09:10:19.959282: wfastcgi.py 3.0.0 initialized
+2025-10-08 09:10:19.962789: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 09:10:19.962789: wfastcgi.py 3.0.0 initialized
+2025-10-08 09:16:15.277468: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 09:16:15.278527: wfastcgi.py 3.0.0 initialized
+2025-10-08 09:16:15.279531: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 09:16:15.280535: wfastcgi.py 3.0.0 initialized
+2025-10-08 09:27:38.220732: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 09:27:38.220732: wfastcgi.py 3.0.0 initialized
+2025-10-08 09:28:07.174617: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 09:28:07.174617: wfastcgi.py 3.0.0 initialized
+2025-10-08 09:28:07.177188: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 09:28:07.177188: wfastcgi.py 3.0.0 initialized
+2025-10-08 09:57:36.705790: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 09:57:36.708206: wfastcgi.py 3.0.0 initialized
+2025-10-08 10:10:43.589498: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 10:10:43.590495: wfastcgi.py 3.0.0 initialized
+2025-10-08 10:10:43.591495: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 10:10:43.592496: wfastcgi.py 3.0.0 initialized
+2025-10-08 10:10:43.606845: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 10:10:43.607916: wfastcgi.py 3.0.0 initialized
+2025-10-08 10:17:56.661793: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 10:17:56.663213: wfastcgi.py 3.0.0 initialized
+2025-10-08 10:18:43.147663: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 10:18:43.147663: wfastcgi.py 3.0.0 initialized
+2025-10-08 10:18:58.494060: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 10:18:58.494060: wfastcgi.py 3.0.0 initialized
+2025-10-08 10:18:58.497224: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 10:18:58.497224: wfastcgi.py 3.0.0 initialized
+2025-10-08 10:42:06.258421: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 10:42:06.258421: wfastcgi.py 3.0.0 initialized
+2025-10-08 11:58:43.809651: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 11:58:43.809651: wfastcgi.py 3.0.0 initialized
+2025-10-08 11:59:09.043051: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 11:59:09.043051: wfastcgi.py 3.0.0 initialized
+2025-10-08 11:59:09.043051: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 11:59:09.043051: wfastcgi.py 3.0.0 initialized
+2025-10-08 11:59:09.071195: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 11:59:09.071195: wfastcgi.py 3.0.0 initialized
+2025-10-08 12:22:48.060910: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 12:22:48.060910: wfastcgi.py 3.0.0 initialized
+2025-10-08 12:23:20.960211: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 12:23:20.960211: wfastcgi.py 3.0.0 initialized
+2025-10-08 12:23:20.960211: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 12:23:20.960211: wfastcgi.py 3.0.0 initialized
+2025-10-08 12:23:20.982086: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 12:23:20.982086: wfastcgi.py 3.0.0 initialized
+2025-10-08 13:02:43.119538: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 13:02:43.119538: wfastcgi.py 3.0.0 initialized
+2025-10-08 13:08:01.117770: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 13:08:01.118785: wfastcgi.py 3.0.0 initialized
+2025-10-08 13:08:01.123181: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 13:08:01.123181: wfastcgi.py 3.0.0 initialized
+2025-10-08 13:08:01.139267: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 13:08:01.139267: wfastcgi.py 3.0.0 initialized
+2025-10-08 13:26:07.823653: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 13:26:07.824740: wfastcgi.py 3.0.0 initialized
+2025-10-08 13:26:23.229094: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 13:26:23.229094: wfastcgi.py 3.0.0 initialized
+2025-10-08 13:26:23.231503: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 13:26:23.232603: wfastcgi.py 3.0.0 initialized
+2025-10-08 13:26:23.232603: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 13:26:23.232603: wfastcgi.py 3.0.0 initialized
+2025-10-08 13:40:58.060158: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 13:40:58.061154: wfastcgi.py 3.0.0 initialized
+2025-10-08 13:40:59.811794: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 13:40:59.811794: wfastcgi.py 3.0.0 initialized
+2025-10-08 13:40:59.811794: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 13:40:59.811794: wfastcgi.py 3.0.0 initialized
+2025-10-08 13:40:59.811794: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 13:40:59.811794: wfastcgi.py 3.0.0 initialized
+2025-10-08 13:47:28.558474: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 13:47:28.558474: wfastcgi.py 3.0.0 initialized
+2025-10-08 13:56:09.534696: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 13:56:09.534696: wfastcgi.py 3.0.0 initialized
+2025-10-08 13:56:10.124573: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 13:56:10.124573: wfastcgi.py 3.0.0 initialized
+2025-10-08 13:56:10.489777: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 13:56:10.489777: wfastcgi.py 3.0.0 initialized
+2025-10-08 14:10:41.888085: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 14:10:41.890094: wfastcgi.py 3.0.0 initialized
+2025-10-08 14:13:09.923884: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 14:13:09.923884: wfastcgi.py 3.0.0 initialized
+2025-10-08 14:13:09.927721: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 14:13:09.927721: wfastcgi.py 3.0.0 initialized
+2025-10-08 14:13:09.946768: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 14:13:09.946768: wfastcgi.py 3.0.0 initialized
+2025-10-08 14:22:26.478561: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 14:22:26.479561: wfastcgi.py 3.0.0 initialized
+2025-10-08 14:31:04.184339: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 14:31:04.184339: wfastcgi.py 3.0.0 initialized
+2025-10-08 14:36:40.392717: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 14:36:40.393754: wfastcgi.py 3.0.0 initialized
+2025-10-08 14:36:53.603638: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 14:36:53.603638: wfastcgi.py 3.0.0 initialized
+2025-10-08 14:36:53.604686: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 14:36:53.604686: wfastcgi.py 3.0.0 initialized
+2025-10-08 14:36:53.607283: wfastcgi.py 3.0.0 initialized
+2025-10-08 14:51:02.552782: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 14:51:02.553784: wfastcgi.py 3.0.0 initialized
+2025-10-08 14:51:20.173990: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 14:51:20.184224: wfastcgi.py 3.0.0 initialized
+2025-10-08 14:51:20.184224: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 14:51:20.184224: wfastcgi.py 3.0.0 initialized
+2025-10-08 14:51:20.208963: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 14:51:20.208963: wfastcgi.py 3.0.0 initialized
+2025-10-08 15:11:33.792716: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 15:11:33.792716: wfastcgi.py 3.0.0 initialized
+2025-10-08 15:12:45.888546: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 15:12:45.888546: wfastcgi.py 3.0.0 initialized
+2025-10-08 15:12:45.892773: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 15:12:45.894158: wfastcgi.py 3.0.0 initialized
+2025-10-08 15:12:45.900775: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 15:12:45.900775: wfastcgi.py 3.0.0 initialized
+2025-10-08 15:20:37.635390: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 15:20:37.635390: wfastcgi.py 3.0.0 initialized
+2025-10-08 15:20:37.647710: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 15:20:37.648714: wfastcgi.py 3.0.0 initialized
+2025-10-08 15:28:20.337206: wfastcgi.py exiting because main.py has changed, matching .*((\.py)|(\.config))$
+2025-10-08 15:28:20.337206: Running on_exit tasks
+2025-10-08 15:28:20.344034: Running on_exit tasks
+2025-10-08 15:29:14.673180: Error occurred while reading WSGI handler:
+
+Traceback (most recent call last):
+  File "D:\Deploy\Machine10\.venv\Lib\site-packages\wfastcgi.py", line 791, in main
+    env, handler = read_wsgi_handler(response.physical_path)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Deploy\Machine10\.venv\Lib\site-packages\wfastcgi.py", line 633, in read_wsgi_handler
+    handler = get_wsgi_handler(os.getenv("WSGI_HANDLER"))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Deploy\Machine10\.venv\Lib\site-packages\wfastcgi.py", line 600, in get_wsgi_handler
+    handler = __import__(module_name, fromlist=[name_list[0][0]])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Deploy\Machine10\main.py", line 36, in <module>
+    raise RuntimeError("SESSION_SECRET environment variable must be set")
+RuntimeError: SESSION_SECRET environment variable must be set
+
+
+StdOut: 
+
+StdErr: 
+2025-10-08 15:29:14.674202: Unhandled exception in wfastcgi.py: Traceback (most recent call last):
+  File "D:\Deploy\Machine10\.venv\Lib\site-packages\wfastcgi.py", line 791, in main
+    env, handler = read_wsgi_handler(response.physical_path)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Deploy\Machine10\.venv\Lib\site-packages\wfastcgi.py", line 633, in read_wsgi_handler
+    handler = get_wsgi_handler(os.getenv("WSGI_HANDLER"))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Deploy\Machine10\.venv\Lib\site-packages\wfastcgi.py", line 600, in get_wsgi_handler
+    handler = __import__(module_name, fromlist=[name_list[0][0]])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Deploy\Machine10\main.py", line 36, in <module>
+    raise RuntimeError("SESSION_SECRET environment variable must be set")
+RuntimeError: SESSION_SECRET environment variable must be set
+2025-10-08 15:29:14.674202: Running on_exit tasks
+2025-10-08 15:29:14.675308: wfastcgi.py 3.0.0 closed
+2025-10-08 15:29:23.261835: Error occurred while reading WSGI handler:
+
+Traceback (most recent call last):
+  File "D:\Deploy\Machine10\.venv\Lib\site-packages\wfastcgi.py", line 791, in main
+    env, handler = read_wsgi_handler(response.physical_path)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Deploy\Machine10\.venv\Lib\site-packages\wfastcgi.py", line 633, in read_wsgi_handler
+    handler = get_wsgi_handler(os.getenv("WSGI_HANDLER"))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Deploy\Machine10\.venv\Lib\site-packages\wfastcgi.py", line 600, in get_wsgi_handler
+    handler = __import__(module_name, fromlist=[name_list[0][0]])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Deploy\Machine10\main.py", line 36, in <module>
+    raise RuntimeError("SESSION_SECRET environment variable must be set")
+RuntimeError: SESSION_SECRET environment variable must be set
+
+
+StdOut: 
+
+StdErr: 
+2025-10-08 15:29:23.261835: Unhandled exception in wfastcgi.py: Traceback (most recent call last):
+  File "D:\Deploy\Machine10\.venv\Lib\site-packages\wfastcgi.py", line 791, in main
+    env, handler = read_wsgi_handler(response.physical_path)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Deploy\Machine10\.venv\Lib\site-packages\wfastcgi.py", line 633, in read_wsgi_handler
+    handler = get_wsgi_handler(os.getenv("WSGI_HANDLER"))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Deploy\Machine10\.venv\Lib\site-packages\wfastcgi.py", line 600, in get_wsgi_handler
+    handler = __import__(module_name, fromlist=[name_list[0][0]])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Deploy\Machine10\main.py", line 36, in <module>
+    raise RuntimeError("SESSION_SECRET environment variable must be set")
+RuntimeError: SESSION_SECRET environment variable must be set
+2025-10-08 15:29:23.261835: Running on_exit tasks
+2025-10-08 15:29:23.261835: wfastcgi.py 3.0.0 closed
+2025-10-08 15:30:47.559033: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 15:30:47.559033: wfastcgi.py 3.0.0 initialized
+2025-10-08 15:30:58.006820: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 15:30:58.006820: wfastcgi.py 3.0.0 initialized
+2025-10-08 15:30:58.014256: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 15:30:58.014761: wfastcgi.py 3.0.0 initialized
+2025-10-08 15:30:58.028881: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 15:30:58.028881: wfastcgi.py 3.0.0 initialized
+2025-10-08 15:48:08.869742: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 15:48:08.869742: wfastcgi.py 3.0.0 initialized
+2025-10-08 15:54:52.898623: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 15:54:52.898623: wfastcgi.py 3.0.0 initialized
+2025-10-08 16:07:20.832529: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 16:07:20.833587: wfastcgi.py 3.0.0 initialized
+2025-10-08 16:07:32.067331: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 16:07:32.068394: wfastcgi.py 3.0.0 initialized
+2025-10-08 16:17:36.160962: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 16:17:36.160962: wfastcgi.py 3.0.0 initialized
+2025-10-08 16:19:10.645357: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 16:19:10.646386: wfastcgi.py 3.0.0 initialized
+2025-10-08 16:19:10.657840: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 16:19:10.657840: wfastcgi.py 3.0.0 initialized
+2025-10-08 16:19:10.674617: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 16:19:10.675617: wfastcgi.py 3.0.0 initialized
+2025-10-08 16:49:26.378435: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 16:49:26.378435: wfastcgi.py 3.0.0 initialized
+2025-10-08 16:49:28.071079: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 16:49:28.072092: wfastcgi.py 3.0.0 initialized
+2025-10-08 16:49:28.090219: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 16:49:28.090219: wfastcgi.py 3.0.0 initialized
+2025-10-08 16:49:28.091852: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 16:49:28.091852: wfastcgi.py 3.0.0 initialized
+2025-10-08 17:02:57.036277: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 17:02:57.036277: wfastcgi.py 3.0.0 initialized
+2025-10-08 17:13:31.535389: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 17:13:31.535389: wfastcgi.py 3.0.0 initialized
+2025-10-08 17:16:25.385682: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 17:16:25.386710: wfastcgi.py 3.0.0 initialized
+2025-10-08 17:16:34.015407: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-08 17:16:34.016416: wfastcgi.py 3.0.0 initialized
+2025-10-09 07:29:15.181738: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-09 07:29:15.183267: wfastcgi.py 3.0.0 initialized
+2025-10-09 07:29:16.380179: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-09 07:29:16.380179: wfastcgi.py 3.0.0 initialized
+2025-10-09 07:29:17.932326: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-09 07:29:17.933334: wfastcgi.py 3.0.0 initialized
+2025-10-09 07:29:17.937788: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-09 07:29:17.937788: wfastcgi.py 3.0.0 initialized
+2025-10-09 12:10:43.255353: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-09 12:10:43.255353: wfastcgi.py 3.0.0 initialized
+2025-10-09 12:18:02.292288: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-09 12:18:02.292288: wfastcgi.py 3.0.0 initialized
+2025-10-09 12:33:41.890930: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-09 12:33:41.890930: wfastcgi.py 3.0.0 initialized
+2025-10-09 12:37:30.563765: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-09 12:37:30.563765: wfastcgi.py 3.0.0 initialized
+2025-10-09 12:44:53.712188: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-09 12:44:53.714190: wfastcgi.py 3.0.0 initialized
+2025-10-09 12:44:54.955008: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-09 12:44:54.955008: wfastcgi.py 3.0.0 initialized
+2025-10-09 13:50:05.214474: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-09 13:50:05.215595: wfastcgi.py 3.0.0 initialized
+2025-10-09 13:50:47.381455: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-09 13:50:47.381455: wfastcgi.py 3.0.0 initialized
+2025-10-09 14:30:54.249844: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-09 14:30:54.249844: wfastcgi.py 3.0.0 initialized
+2025-10-09 14:30:56.590834: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-09 14:30:56.590834: wfastcgi.py 3.0.0 initialized
+2025-10-09 14:49:16.086356: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-09 14:49:16.086356: wfastcgi.py 3.0.0 initialized
+2025-10-09 14:55:59.678103: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-09 14:55:59.678103: wfastcgi.py 3.0.0 initialized
+2025-10-09 15:13:55.043831: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-09 15:13:55.043831: wfastcgi.py 3.0.0 initialized
+2025-10-09 15:28:47.553646: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-09 15:28:47.553646: wfastcgi.py 3.0.0 initialized
+2025-10-09 15:28:47.624663: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-09 15:28:47.624663: wfastcgi.py 3.0.0 initialized
+2025-10-09 15:28:48.133477: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-09 15:28:48.133477: wfastcgi.py 3.0.0 initialized
+2025-10-09 16:15:51.762859: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-09 16:15:51.762859: wfastcgi.py 3.0.0 initialized
+2025-10-09 16:15:51.762859: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-09 16:15:51.762859: wfastcgi.py 3.0.0 initialized
+2025-10-09 16:15:51.762859: wfastcgi.py 3.0.0 initialized
+2025-10-09 16:23:28.858873: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-09 16:23:28.858873: wfastcgi.py 3.0.0 initialized
+2025-10-09 16:42:26.886399: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-09 16:42:26.886399: wfastcgi.py 3.0.0 initialized
+2025-10-09 16:47:52.228274: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-09 16:47:52.228274: wfastcgi.py 3.0.0 initialized
+2025-10-09 17:02:18.402613: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-09 17:02:18.402613: wfastcgi.py 3.0.0 initialized
+2025-10-10 13:06:33.415287: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 13:06:33.415287: wfastcgi.py 3.0.0 initialized
+2025-10-10 13:28:45.827193: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 13:28:45.827193: wfastcgi.py 3.0.0 initialized
+2025-10-10 14:13:12.439884: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 14:13:12.440895: wfastcgi.py 3.0.0 initialized
+2025-10-10 14:13:12.445145: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 14:13:12.445145: wfastcgi.py 3.0.0 initialized
+2025-10-10 14:13:12.684144: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 14:13:12.685140: wfastcgi.py 3.0.0 initialized
+2025-10-10 14:26:50.371887: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 14:26:50.372914: wfastcgi.py 3.0.0 initialized
+2025-10-10 14:56:38.787072: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 14:56:38.788070: wfastcgi.py 3.0.0 initialized
+2025-10-10 14:57:08.647416: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 14:57:08.648411: wfastcgi.py 3.0.0 initialized
+2025-10-10 15:06:37.736829: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 15:06:37.737832: wfastcgi.py 3.0.0 initialized
+2025-10-10 15:13:58.103653: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 15:13:58.104657: wfastcgi.py 3.0.0 initialized
+2025-10-10 15:13:58.129406: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 15:13:58.130402: wfastcgi.py 3.0.0 initialized
+2025-10-10 15:22:58.970799: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 15:22:58.971858: wfastcgi.py 3.0.0 initialized
+2025-10-10 15:24:54.398402: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 15:24:54.399400: wfastcgi.py 3.0.0 initialized
+2025-10-10 15:26:50.014626: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 15:26:50.014626: wfastcgi.py 3.0.0 initialized
+2025-10-10 15:26:50.017715: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 15:26:50.017715: wfastcgi.py 3.0.0 initialized
+2025-10-10 15:34:23.631778: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 15:34:23.631778: wfastcgi.py 3.0.0 initialized
+2025-10-10 15:49:25.184799: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 15:49:25.191801: wfastcgi.py 3.0.0 initialized
+2025-10-10 15:49:27.161936: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 15:49:27.161936: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 15:49:27.163000: wfastcgi.py 3.0.0 initialized
+2025-10-10 15:49:27.164212: wfastcgi.py 3.0.0 initialized
+2025-10-10 15:51:11.306368: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 15:51:11.307430: wfastcgi.py 3.0.0 initialized
+2025-10-10 15:58:14.430785: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 15:58:14.432237: wfastcgi.py 3.0.0 initialized
+2025-10-10 15:58:14.433274: wfastcgi.py 3.0.0 initialized
+2025-10-10 16:04:47.798387: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 16:04:47.799390: wfastcgi.py 3.0.0 initialized
+2025-10-10 16:04:49.197853: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 16:04:49.197853: wfastcgi.py 3.0.0 initialized
+2025-10-10 16:04:55.903755: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 16:04:55.904835: wfastcgi.py 3.0.0 initialized
+2025-10-10 16:04:55.905914: wfastcgi.py 3.0.0 initialized
+2025-10-10 16:48:54.374837: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 16:48:54.375843: wfastcgi.py 3.0.0 initialized
+2025-10-10 16:49:01.121449: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 16:49:01.122452: wfastcgi.py 3.0.0 initialized
+2025-10-10 16:49:01.142475: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 16:49:01.143472: wfastcgi.py 3.0.0 initialized
+2025-10-10 16:49:01.144734: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 16:49:01.144734: wfastcgi.py 3.0.0 initialized
+2025-10-10 16:59:06.955273: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 16:59:06.956541: wfastcgi.py 3.0.0 initialized
+2025-10-10 16:59:06.981173: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 16:59:06.982192: wfastcgi.py 3.0.0 initialized
+2025-10-10 17:10:16.724456: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 17:10:16.724456: wfastcgi.py 3.0.0 initialized
+2025-10-10 17:10:17.142970: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 17:10:17.142970: wfastcgi.py 3.0.0 initialized
+2025-10-10 17:10:39.402660: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 17:10:39.403672: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 17:10:39.403672: wfastcgi.py 3.0.0 initialized
+2025-10-10 17:10:39.405853: wfastcgi.py 3.0.0 initialized
+2025-10-10 17:18:37.475101: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 17:18:37.476132: wfastcgi.py 3.0.0 initialized
+2025-10-10 17:18:38.911178: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 17:18:38.912668: wfastcgi.py 3.0.0 initialized
+2025-10-10 17:18:38.923139: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 17:18:38.924646: wfastcgi.py 3.0.0 initialized
+2025-10-10 17:18:38.962812: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-10 17:18:38.963894: wfastcgi.py 3.0.0 initialized
+2025-10-11 10:51:50.224779: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 10:51:50.225876: wfastcgi.py 3.0.0 initialized
+2025-10-11 10:52:06.266766: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 10:52:06.266766: wfastcgi.py 3.0.0 initialized
+2025-10-11 10:52:06.272750: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 10:52:06.272750: wfastcgi.py 3.0.0 initialized
+2025-10-11 10:52:06.275844: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 10:52:06.276931: wfastcgi.py 3.0.0 initialized
+2025-10-11 12:03:44.780489: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 12:03:44.780489: wfastcgi.py 3.0.0 initialized
+2025-10-11 12:03:56.192988: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 12:03:56.194496: wfastcgi.py 3.0.0 initialized
+2025-10-11 12:03:56.195575: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 12:03:56.196679: wfastcgi.py 3.0.0 initialized
+2025-10-11 12:03:56.197759: wfastcgi.py 3.0.0 initialized
+2025-10-11 12:26:40.234291: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 12:26:40.235297: wfastcgi.py 3.0.0 initialized
+2025-10-11 12:48:39.969560: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 12:48:39.970557: wfastcgi.py 3.0.0 initialized
+2025-10-11 12:48:39.971932: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 12:48:39.972936: wfastcgi.py 3.0.0 initialized
+2025-10-11 12:48:39.972936: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 12:48:39.972936: wfastcgi.py 3.0.0 initialized
+2025-10-11 13:01:54.631203: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 13:01:54.631203: wfastcgi.py 3.0.0 initialized
+2025-10-11 13:12:15.831838: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 13:12:15.831838: wfastcgi.py 3.0.0 initialized
+2025-10-11 13:12:18.220009: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 13:12:18.221038: wfastcgi.py 3.0.0 initialized
+2025-10-11 13:25:09.534054: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 13:25:09.534054: wfastcgi.py 3.0.0 initialized
+2025-10-11 13:34:09.769918: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 13:34:09.769918: wfastcgi.py 3.0.0 initialized
+2025-10-11 13:52:03.878588: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 13:52:03.879861: wfastcgi.py 3.0.0 initialized
+2025-10-11 13:57:16.597407: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 13:57:16.597407: wfastcgi.py 3.0.0 initialized
+2025-10-11 14:15:39.170539: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 14:15:39.171704: wfastcgi.py 3.0.0 initialized
+2025-10-11 14:15:39.936157: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 14:15:39.937160: wfastcgi.py 3.0.0 initialized
+2025-10-11 14:16:10.502305: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 14:16:10.502305: wfastcgi.py 3.0.0 initialized
+2025-10-11 14:16:10.505937: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 14:16:10.506940: wfastcgi.py 3.0.0 initialized
+2025-10-11 14:23:05.389656: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 14:23:05.390664: wfastcgi.py 3.0.0 initialized
+2025-10-11 14:31:51.787679: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 14:31:51.787679: wfastcgi.py 3.0.0 initialized
+2025-10-11 14:31:51.792488: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 14:31:51.793564: wfastcgi.py 3.0.0 initialized
+2025-10-11 14:41:27.068588: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 14:41:27.069623: wfastcgi.py 3.0.0 initialized
+2025-10-11 14:48:46.259546: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 14:48:46.259546: wfastcgi.py 3.0.0 initialized
+2025-10-11 14:48:46.261709: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 14:48:46.261709: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 14:48:46.262947: wfastcgi.py 3.0.0 initialized
+2025-10-11 14:48:46.263990: wfastcgi.py 3.0.0 initialized
+2025-10-11 14:57:14.051963: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 14:57:14.053022: wfastcgi.py 3.0.0 initialized
+2025-10-11 15:00:50.913955: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 15:00:50.913955: wfastcgi.py 3.0.0 initialized
+2025-10-11 15:08:20.671013: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 15:08:20.671013: wfastcgi.py 3.0.0 initialized
+2025-10-11 15:08:22.233193: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 15:08:22.233193: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-11 15:08:22.234250: wfastcgi.py 3.0.0 initialized
+2025-10-11 15:08:22.235257: wfastcgi.py 3.0.0 initialized
+2025-10-11 15:08:22.235257: wfastcgi.py 3.0.0 initialized
+2025-10-13 07:55:07.198342: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 07:55:07.200657: wfastcgi.py 3.0.0 initialized
+2025-10-13 07:55:09.340936: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 07:55:09.340936: wfastcgi.py 3.0.0 initialized
+2025-10-13 07:55:09.437337: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 07:55:09.438436: wfastcgi.py 3.0.0 initialized
+2025-10-13 07:55:09.440710: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 07:55:09.441835: wfastcgi.py 3.0.0 initialized
+2025-10-13 09:07:21.070426: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 09:07:21.070426: wfastcgi.py 3.0.0 initialized
+2025-10-13 11:44:57.607309: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 11:44:57.607309: wfastcgi.py 3.0.0 initialized
+2025-10-13 11:44:59.500158: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 11:44:59.500158: wfastcgi.py 3.0.0 initialized
+2025-10-13 11:44:59.879781: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 11:44:59.879781: wfastcgi.py 3.0.0 initialized
+2025-10-13 11:44:59.913870: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 11:44:59.914896: wfastcgi.py 3.0.0 initialized
+2025-10-13 12:02:26.071872: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 12:02:26.071872: wfastcgi.py 3.0.0 initialized
+2025-10-13 12:07:39.065972: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 12:07:39.067003: wfastcgi.py 3.0.0 initialized
+2025-10-13 12:07:39.069047: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 12:07:39.069047: wfastcgi.py 3.0.0 initialized
+2025-10-13 12:07:39.069047: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 12:07:39.070149: wfastcgi.py 3.0.0 initialized
+2025-10-13 12:20:28.153500: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 12:20:28.153500: wfastcgi.py 3.0.0 initialized
+2025-10-13 12:26:50.507356: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 12:26:50.507356: wfastcgi.py 3.0.0 initialized
+2025-10-13 12:28:35.433760: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 12:28:35.433760: wfastcgi.py 3.0.0 initialized
+2025-10-13 12:28:35.453010: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 12:28:35.453010: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 12:28:35.453010: wfastcgi.py 3.0.0 initialized
+2025-10-13 12:28:35.458222: wfastcgi.py 3.0.0 initialized
+2025-10-13 12:40:13.225931: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 12:40:13.225931: wfastcgi.py 3.0.0 initialized
+2025-10-13 13:04:20.812203: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 13:04:20.812203: wfastcgi.py 3.0.0 initialized
+2025-10-13 13:05:59.362059: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 13:05:59.362059: wfastcgi.py 3.0.0 initialized
+2025-10-13 13:05:59.397274: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 13:05:59.398280: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 13:05:59.398280: wfastcgi.py 3.0.0 initialized
+2025-10-13 13:05:59.400404: wfastcgi.py 3.0.0 initialized
+2025-10-13 13:19:07.481361: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 13:19:07.481361: wfastcgi.py 3.0.0 initialized
+2025-10-13 13:19:09.546369: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 13:19:09.546369: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 13:19:09.546369: wfastcgi.py 3.0.0 initialized
+2025-10-13 13:19:09.548536: wfastcgi.py 3.0.0 initialized
+2025-10-13 13:19:09.572740: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 13:19:09.573857: wfastcgi.py 3.0.0 initialized
+2025-10-13 13:25:54.574357: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 13:25:54.574357: wfastcgi.py 3.0.0 initialized
+2025-10-13 13:25:54.574357: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 13:25:54.574357: wfastcgi.py 3.0.0 initialized
+2025-10-13 13:28:49.527495: wfastcgi.py exiting because main.py has changed, matching .*((\.py)|(\.config))$
+2025-10-13 13:28:49.527495: Running on_exit tasks
+2025-10-13 13:28:49.529645: Running on_exit tasks
+2025-10-13 13:28:49.529645: Running on_exit tasks
+2025-10-13 13:29:30.974530: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 13:29:30.974530: wfastcgi.py 3.0.0 initialized
+2025-10-13 13:29:39.283537: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 13:29:39.284587: wfastcgi.py 3.0.0 initialized
+2025-10-13 13:29:39.286095: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 13:29:39.286095: wfastcgi.py 3.0.0 initialized
+2025-10-13 13:29:39.305147: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 13:29:39.306151: wfastcgi.py 3.0.0 initialized
+2025-10-13 13:39:02.793843: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 13:39:02.794843: wfastcgi.py 3.0.0 initialized
+2025-10-13 13:39:05.200138: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 13:39:05.201421: wfastcgi.py 3.0.0 initialized
+2025-10-13 13:39:05.202545: wfastcgi.py 3.0.0 initialized
+2025-10-13 14:05:10.430923: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 14:05:10.430923: wfastcgi.py 3.0.0 initialized
+2025-10-13 14:05:27.822209: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 14:05:27.823209: wfastcgi.py 3.0.0 initialized
+2025-10-13 14:12:24.834028: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 14:12:24.834028: wfastcgi.py 3.0.0 initialized
+2025-10-13 14:12:26.562660: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 14:12:26.562660: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 14:12:26.562660: wfastcgi.py 3.0.0 initialized
+2025-10-13 14:12:26.562660: wfastcgi.py 3.0.0 initialized
+2025-10-13 14:12:26.562660: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 14:12:26.562660: wfastcgi.py 3.0.0 initialized
+2025-10-13 14:26:02.620938: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 14:26:02.620938: wfastcgi.py 3.0.0 initialized
+2025-10-13 14:26:02.620938: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 14:26:02.620938: wfastcgi.py 3.0.0 initialized
+2025-10-13 14:26:02.626651: wfastcgi.py 3.0.0 initialized
+2025-10-13 14:53:48.971838: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 14:53:48.971838: wfastcgi.py 3.0.0 initialized
+2025-10-13 15:05:33.200024: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 15:05:33.200024: wfastcgi.py 3.0.0 initialized
+2025-10-13 15:05:34.856945: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 15:05:34.856945: wfastcgi.py 3.0.0 initialized
+2025-10-13 15:06:16.047940: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 15:06:16.047940: wfastcgi.py 3.0.0 initialized
+2025-10-13 15:06:16.047940: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 15:06:16.047940: wfastcgi.py 3.0.0 initialized
+2025-10-13 15:19:51.991704: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 15:19:51.991704: wfastcgi.py 3.0.0 initialized
+2025-10-13 15:19:53.644728: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 15:19:53.645736: wfastcgi.py 3.0.0 initialized
+2025-10-13 15:19:53.654601: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 15:19:53.655777: wfastcgi.py 3.0.0 initialized
+2025-10-13 15:19:53.673715: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 15:19:53.673715: wfastcgi.py 3.0.0 initialized
+2025-10-13 15:41:29.204274: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 15:41:29.204274: wfastcgi.py 3.0.0 initialized
+2025-10-13 15:41:38.303267: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 15:41:38.304335: wfastcgi.py 3.0.0 initialized
+2025-10-13 15:41:38.306416: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 15:41:38.307560: wfastcgi.py 3.0.0 initialized
+2025-10-13 15:41:38.323034: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 15:41:38.324471: wfastcgi.py 3.0.0 initialized
+2025-10-13 16:05:02.688635: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 16:05:02.688635: wfastcgi.py 3.0.0 initialized
+2025-10-13 16:48:02.384071: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 16:48:02.384071: wfastcgi.py 3.0.0 initialized
+2025-10-13 16:48:02.477287: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 16:48:02.477287: wfastcgi.py 3.0.0 initialized
+2025-10-13 16:48:02.915352: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 16:48:02.915352: wfastcgi.py 3.0.0 initialized
+2025-10-13 16:54:09.018186: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 16:54:09.018186: wfastcgi.py 3.0.0 initialized
+2025-10-13 16:54:10.330568: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 16:54:10.330568: wfastcgi.py 3.0.0 initialized
+2025-10-13 16:56:17.344395: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 16:56:17.344395: wfastcgi.py 3.0.0 initialized
+2025-10-13 16:56:17.344395: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 16:56:17.344395: wfastcgi.py 3.0.0 initialized
+2025-10-13 17:06:19.803775: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 17:06:19.803775: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 17:06:19.803775: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 17:06:19.803775: wfastcgi.py 3.0.0 initialized
+2025-10-13 17:06:19.803775: wfastcgi.py 3.0.0 initialized
+2025-10-13 17:06:19.803775: wfastcgi.py 3.0.0 initialized
+2025-10-13 17:11:32.627900: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 17:11:32.627900: wfastcgi.py 3.0.0 initialized
+2025-10-13 17:11:32.627900: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 17:11:32.627900: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-13 17:11:32.627900: wfastcgi.py 3.0.0 initialized
+2025-10-13 17:11:32.627900: wfastcgi.py 3.0.0 initialized
+2025-10-14 07:29:54.572842: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-14 07:29:54.574057: wfastcgi.py 3.0.0 initialized
+2025-10-14 07:29:56.244760: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-14 07:29:56.244760: wfastcgi.py 3.0.0 initialized
+2025-10-14 07:29:56.246839: wfastcgi.py 3.0.0 initialized
+2025-10-14 07:29:56.264025: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-14 07:29:56.264025: wfastcgi.py 3.0.0 initialized
+2025-10-14 07:35:12.377641: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-14 07:35:12.378666: wfastcgi.py 3.0.0 initialized
+2025-10-14 07:35:12.381293: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-14 07:35:12.381293: wfastcgi.py 3.0.0 initialized
+2025-10-14 07:35:12.392265: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-14 07:35:12.392265: wfastcgi.py 3.0.0 initialized
+2025-10-14 07:39:39.117708: wfastcgi.py exiting because main.py has changed, matching .*((\.py)|(\.config))$
+2025-10-14 07:39:39.117708: wfastcgi.py exiting because main.py has changed, matching .*((\.py)|(\.config))$
+2025-10-14 07:39:39.117708: wfastcgi.py exiting because main.py has changed, matching .*((\.py)|(\.config))$
+2025-10-14 07:39:39.117708: Running on_exit tasks
+2025-10-14 07:39:39.117708: Running on_exit tasks
+2025-10-14 07:39:39.117708: Running on_exit tasks
+2025-10-14 07:40:36.482117: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-14 07:40:36.482117: wfastcgi.py 3.0.0 initialized
+2025-10-14 07:44:25.951185: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-14 07:44:25.951185: wfastcgi.py 3.0.0 initialized
+2025-10-14 07:44:25.971542: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-14 07:44:25.971542: wfastcgi.py will restart when files in D:\Deploy\Machine10\ are changed: .*((\.py)|(\.config))$
+2025-10-14 07:44:25.972955: wfastcgi.py 3.0.0 initialized
+2025-10-14 07:44:25.974040: wfastcgi.py 3.0.0 initialized

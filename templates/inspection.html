@@ -41,7 +41,7 @@
             {% endif %}
 
             <div class="row mt-3">
-                <div class="col-md-6 col-12">
+                <div class="col-md-6 col-12 mb-3">
                     <label for="inspector_name" class="form-label"><strong>Người lập:</strong></label>
                     <input type="text" class="form-control" id="inspector_name" name="inspector_name" placeholder=""
                         required autocomplete="name">
@@ -156,7 +156,8 @@
                                 Nguyên nhân: <span class="text-danger">*</span>
                             </label>
                             <textarea class="form-control followup-required" id="root_cause_{{ criterion.id }}"
-                                name="root_cause_{{ criterion.id }}" rows="2" placeholder="" data-criteria-id="{{ criterion.id }}"></textarea>
+                                name="root_cause_{{ criterion.id }}" rows="2" placeholder=""
+                                data-criteria-id="{{ criterion.id }}"></textarea>
                         </div>
                         <div class="col-md-12 mb-3">
                             <label for="countermeasure_{{ criterion.id }}" class="form-label fw-bold">
@@ -164,7 +165,8 @@
                                 Đối sách: <span class="text-danger">*</span>
                             </label>
                             <textarea class="form-control followup-required" id="countermeasure_{{ criterion.id }}"
-                                name="countermeasure_{{ criterion.id }}" rows="2" placeholder="" data-criteria-id="{{ criterion.id }}"></textarea>
+                                name="countermeasure_{{ criterion.id }}" rows="2" placeholder=""
+                                data-criteria-id="{{ criterion.id }}"></textarea>
                         </div>
                     </div>
                     <div class="row">
@@ -173,15 +175,17 @@
                                 <i class="fas fa-user me-1"></i>
                                 Người thực hiện: <span class="text-danger">*</span>
                             </label>
-                            <input type="text" class="form-control followup-required" id="responsible_person_{{ criterion.id }}"
-                                name="responsible_person_{{ criterion.id }}" placeholder="" data-criteria-id="{{ criterion.id }}">
+                            <input type="text" class="form-control followup-required"
+                                id="responsible_person_{{ criterion.id }}" name="responsible_person_{{ criterion.id }}"
+                                placeholder="" data-criteria-id="{{ criterion.id }}">
                         </div>
                         <div class="col-md-4 mb-3">
                             <label for="countermeasure_deadline_{{ criterion.id }}" class="form-label fw-bold">
                                 <i class="fas fa-calendar me-1"></i>
                                 Thời gian thực hiện: <span class="text-danger">*</span>
                             </label>
-                            <input type="date" class="form-control followup-required" id="countermeasure_deadline_{{ criterion.id }}"
+                            <input type="date" class="form-control followup-required"
+                                id="countermeasure_deadline_{{ criterion.id }}"
                                 name="countermeasure_deadline_{{ criterion.id }}" data-criteria-id="{{ criterion.id }}">
                         </div>
                         <div class="col-md-4 mb-3">
@@ -327,10 +331,10 @@
             if (!isValid) {
                 e.preventDefault();
                 alert('Vui lòng điền đầy đủ tất cả các trường bắt buộc (đánh dấu *)');
-                
+
                 // Scroll to first invalid field
                 if (firstInvalidField) {
-                    firstInvalidField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    firstInvalidField.scrollIntoView({behavior: 'smooth', block: 'center'});
                     firstInvalidField.focus();
                 }
                 return false;
@@ -497,7 +501,7 @@
     .navbar {
         display: none !important;
     }
-    
+
     /* Adjust container margin since navbar is hidden */
     .container {
         margin-top: 1rem !important;

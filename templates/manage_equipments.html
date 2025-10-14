@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Quản lý Thiết bị{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+        <i class="fas fa-arrow-left me-2"></i>Quay lại trang chủ
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h4 class="mb-0"><i class="fas fa-tools me-2"></i>Quản lý Thiết bị</h4>
+        <a href="{{ url_for('add_equipment_manage') }}" class="btn btn-primary">
+            <i class="fas fa-plus me-2"></i>Thêm thiết bị
+        </a>
+    </div>
+    <div class="card-body">
+        <!-- Form tìm kiếm -->
+        <form method="GET" action="{{ url_for('manage_equipments') }}" class="mb-4">
+            <div class="row g-3">
+                <div class="col-md-5">
+                    <label for="search_code" class="form-label">
+                        <i class="fas fa-barcode me-1"></i>Mã thiết bị
+                    </label>
+                    <input type="text" class="form-control" id="search_code" name="search_code" 
+                           value="{{ search_code }}" placeholder="Nhập mã thiết bị...">
+                </div>
+                <div class="col-md-5">
+                    <label for="search_name" class="form-label">
+                        <i class="fas fa-tag me-1"></i>Tên thiết bị
+                    </label>
+                    <input type="text" class="form-control" id="search_name" name="search_name" 
+                           value="{{ search_name }}" placeholder="Nhập tên thiết bị...">
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-search me-2"></i>Tìm kiếm
+                    </button>
+                </div>
+            </div>
+            {% if search_code or search_name %}
+            <div class="mt-2">
+                <a href="{{ url_for('manage_equipments') }}" class="btn btn-outline-secondary btn-sm">
+                    <i class="fas fa-times me-1"></i>Xóa bộ lọc
+                </a>
+            </div>
+            {% endif %}
+        </form>
+
+        {% if search_code or search_name %}
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle me-2"></i>
+            Kết quả tìm kiếm: {{ equipments|length }} thiết bị
+            {% if search_code %}
+                | Mã: "{{ search_code }}"
+            {% endif %}
+            {% if search_name %}
+                | Tên: "{{ search_name }}"
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% if equipments %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>STT</th>
+                        <th>Mã thiết bị</th>
+                        <th>Tên thiết bị</th>
+                        <th>Vị trí</th>
+                        <th>Hãng sản xuất</th>
+                        <th>Bộ phận</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for equipment in equipments %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td><strong>{{ equipment.code }}</strong></td>
+                        <td>{{ equipment.name }}</td>
+                        <td>{{ equipment.location or '-' }}</td>
+                        <td>{{ equipment.manufacturer or '-' }}</td>
+                        <td>
+                            {% if equipment.department %}
+                                <span class="badge bg-info">{{ equipment.department.name }}</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Chưa gán</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ url_for('edit_equipment_manage', equipment_id=equipment.id) }}" 
+                               class="btn btn-sm btn-warning" title="Sửa">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <form method="POST" action="{{ url_for('delete_equipment_manage', equipment_id=equipment.id) }}" 
+                                  style="display: inline;" 
+                                  onsubmit="return confirm('Bạn có chắc chắn muốn xóa thiết bị này?');">
+                                <button type="submit" class="btn btn-sm btn-danger" title="Xóa">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle me-2"></i>Chưa có thiết bị nào. Nhấn "Thêm thiết bị" để thêm thiết bị mới.
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,86 +1,136 @@
-# Overview
+# Equipment Inspection & Maintenance Management System
 
-This is a Flask-based Equipment Maintenance Inspection System designed for industrial environments. The application enables users to perform structured maintenance inspections on various equipment and machinery, with support for Vietnamese language interface. The system provides a systematic approach to equipment evaluation using predefined categories and criteria, allowing maintenance personnel to record inspection results and track equipment condition over time.
+## Overview
+This is a Flask-based web application for managing equipment inspection and maintenance. The system supports multi-department equipment tracking, QR code generation for quick access, and comprehensive inspection workflows with before/after evaluation tracking.
 
-## Replit Environment Setup
+**Current Status**: Successfully imported and configured for Replit environment
+**Last Updated**: October 8, 2025
 
-**Status**: Successfully configured and running in Replit environment
+## Project Architecture
 
-- **Database**: PostgreSQL database provisioned via Replit's built-in database service
-- **Frontend Workflow**: Configured on port 5000 with webview output
-- **Deployment**: Configured for autoscale deployment with gunicorn
-- **Sample Data**: Database initialized with 3 sample equipment items and 12 inspection criteria
-- **User Accounts**: Authentication system initialized with admin and department user accounts
+### Technology Stack
+- **Backend**: Flask 3.1.2 (Python 3.11)
+- **Database**: PostgreSQL (via Replit managed database)
+- **ORM**: SQLAlchemy with Flask-SQLAlchemy
+- **Authentication**: Flask-Login
+- **QR Code Generation**: qrcode with PIL
+- **Excel Export**: openpyxl
+- **Production Server**: Gunicorn
 
-### Login Credentials
+### Key Features
+1. **User Authentication & Authorization**
+   - Role-based access control (Admin/User)
+   - Department-based equipment access
+   - Session management with Flask-Login
 
-**Admin Account**:
-- Username: `admin`
-- Password: `admin123`
+2. **Equipment Management**
+   - Equipment registration with QR codes
+   - Machine type categorization
+   - Department assignment
+   - External equipment tracking
 
-**Department User Accounts**:
-- Username: `user_sx_a` / Password: `123456` (Production Workshop A)
-- Username: `user_sx_b` / Password: `123456` (Production Workshop B)
-- Username: `user_kt` / Password: `123456` (Technical Department)
+3. **Inspection Workflow**
+   - Customizable inspection criteria
+   - Global and machine-type-specific criteria
+   - Before/after evaluation tracking
+   - Root cause analysis and countermeasures
+   - Deadline tracking for corrective actions
 
-### Recent Changes
-- **2025-10-01**: GitHub import successfully configured for Replit environment
-  - PostgreSQL database provisioned and connected
-  - Workflow configured for Flask application on port 5000 with webview output
-  - Sample data initialized (3 departments, 4 users, 3 machine types, 3 equipment items, 10 inspection criteria)
-  - Authentication system verified with admin and department user accounts
-  - Deployment configured for autoscale with gunicorn
+4. **Reporting & Export**
+   - Inspection history with search filters
+   - Excel export functionality
+   - Equipment-specific reports
 
-# User Preferences
+### Database Schema
+- **User**: User accounts with role and department
+- **Department**: Organizational units
+- **MachineType**: Equipment categorization
+- **Equipment**: Equipment/machine records
+- **InspectionCriteria**: Evaluation standards (global or type-specific)
+- **InspectionRecord**: Inspection sessions
+- **InspectionResult**: Detailed inspection results per criterion
+- **ExternalEquipment**: External equipment tracking
 
-Preferred communication style: Simple, everyday language.
+## Recent Changes
 
-# System Architecture
+### October 8, 2025 - Replit Environment Setup
+1. **Database Migration**: Migrated from MSSQL to PostgreSQL
+   - Updated connection to use Replit's managed PostgreSQL
+   - Configured environment variable-based database connection
+   - Removed MSSQL-specific connection options
 
-## Frontend Architecture
-- **Template Engine**: Jinja2 templates with Bootstrap 5 for responsive UI
-- **Styling Framework**: Bootstrap 5 with Font Awesome icons for professional appearance
-- **User Interface**: Multi-page application with equipment selection, inspection forms, and history views
-- **Form Handling**: Server-side form processing with Flask's request handling
+2. **Security Improvements**
+   - Enforced SESSION_SECRET environment variable (no fallback)
+   - Implemented proper password hashing with Werkzeug
+   - **Important**: Existing user passwords need to be reset/rehashed on first login
 
-## Backend Architecture
-- **Web Framework**: Flask with modular structure separating concerns
-- **Database ORM**: SQLAlchemy with Flask-SQLAlchemy extension for database operations
-- **Model Design**: Relational data model with proper foreign key relationships
-- **Route Structure**: RESTful-style routes for equipment selection, inspection forms, and data submission
+3. **Development Environment**
+   - Configured Flask dev server for Replit proxy (0.0.0.0:5000)
+   - Added ProxyFix middleware for proper header handling
+   - Created .gitignore for Python project
 
-## Data Model Design
-- **Equipment Management**: Central equipment table with unique codes and location tracking
-- **Inspection Categories**: Hierarchical organization of inspection criteria with ordering support
-- **Evaluation Criteria**: Detailed inspection standards with evaluation methods
-- **Results Tracking**: Comprehensive inspection records linking equipment, inspectors, and evaluation results
+4. **Deployment Configuration**
+   - Set up autoscale deployment with Gunicorn
+   - Production server: `gunicorn --bind=0.0.0.0:5000 --reuse-port main:app`
 
-## Application Flow
-- **Equipment Selection**: Users choose from available equipment on the main page
-- **Dynamic Form Generation**: Inspection forms are dynamically generated based on equipment-specific categories and criteria
-- **Result Recording**: Inspection results are stored with timestamp, inspector information, and detailed evaluation outcomes
-- **History Tracking**: Complete audit trail of all inspections performed
+## Project Structure
+```
+.
+├── main.py                 # Main Flask application with routes
+├── database.py             # Database configuration
+├── models.py              # SQLAlchemy models
+├── requirements.txt       # Python dependencies
+├── templates/            # HTML templates
+│   ├── login.html
+│   ├── index.html
+│   ├── inspection.html
+│   ├── history.html
+│   └── ...
+├── static/
+│   └── qrcodes/         # Generated QR codes for equipment
+└── web.config           # Legacy IIS configuration (not used in Replit)
+```
 
-## Configuration Management
-- **Environment Variables**: Database URL and session secrets managed through environment variables
-- **Database Configuration**: SQLAlchemy engine options configured for connection pooling and reliability
-- **Session Management**: Secure session handling with configurable secret keys
+## Environment Variables
+- `SESSION_SECRET`: Flask session secret key (configured)
+- `DATABASE_URL`: PostgreSQL connection string (auto-configured)
+- `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD`, `PGDATABASE`: Individual DB connection params
 
-# External Dependencies
+## Development Workflow
 
-## Core Framework Dependencies
-- **Flask**: Primary web framework for application structure and routing
-- **Flask-SQLAlchemy**: Database ORM integration for data persistence
-- **SQLAlchemy**: Core database toolkit with DeclarativeBase for model definitions
+### Running the Application
+The Flask app is configured to run automatically via the workflow:
+- **Development**: `python main.py` (runs on 0.0.0.0:5000)
+- **Production**: Gunicorn WSGI server on autoscale deployment
 
-## Frontend Dependencies
-- **Bootstrap 5**: CSS framework delivered via CDN for responsive design
-- **Font Awesome 6**: Icon library via CDN for enhanced user interface
+### First-Time Setup
+1. The database tables are auto-created on first run
+2. Create an admin user through the database or application
+   - **Note**: New users must have passwords hashed using the `set_password()` method
+   - Existing plaintext passwords from the old system will not work and need to be reset
+3. Set up departments and machine types
+4. Register equipment and generate QR codes
 
-## Database Requirements
-- **SQLAlchemy-compatible database**: Configured through DATABASE_URL environment variable
-- **Connection pooling**: Implemented with pool_recycle and pool_pre_ping options for reliability
+### QR Code System
+- QR codes are automatically generated when equipment is added
+- Each QR code contains a URL to the equipment's inspection page
+- Codes are stored in `static/qrcodes/` directory
+- Scanning a QR code directly opens the inspection form for that equipment
 
-## Development Tools
-- **Sample Data Initialization**: Automated data seeding script for development and testing environments
-- **Database Migration**: Built-in table creation and schema management through SQLAlchemy
+## User Preferences & Notes
+- Application uses Vietnamese language (GMT+7 timezone)
+- UTF-8 encoding enforced throughout the application
+- Responsive design for mobile inspection use
+- The original system was deployed on IIS with MSSQL - now migrated to Replit with PostgreSQL
+
+## Known Limitations
+- LSP diagnostics show import errors (false positives - packages are correctly installed)
+- Minor 404 error for favicon (cosmetic, doesn't affect functionality)
+- Development server warning (expected for Flask dev mode)
+
+## Deployment
+The application is configured for Replit's autoscale deployment:
+- Uses Gunicorn for production-grade WSGI serving
+- Automatically scales based on traffic
+- Connects to managed PostgreSQL database
+- SESSION_SECRET is securely managed via environment variables

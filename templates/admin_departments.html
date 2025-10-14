@@ -22,6 +22,7 @@
                         <th>Số người dùng</th>
                         <th>Số thiết bị</th>
                         <th>Ngày tạo</th>
+                        <th>Thao tác</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -34,6 +35,14 @@
                         <td><span class="badge bg-info">{{ dept.users|length }}</span></td>
                         <td><span class="badge bg-success">{{ dept.equipments|length }}</span></td>
                         <td>{{ dept.created_at.strftime('%d/%m/%Y') if dept.created_at else '-' }}</td>
+                        <td>
+                            <button class="btn btn-sm btn-warning" onclick="editDepartment({{ dept.id }}, '{{ dept.code }}', '{{ dept.name }}', '{{ dept.description or '' }}')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteDepartment({{ dept.id }}, '{{ dept.code }}', {{ dept.users|length }}, {{ dept.equipments|length }})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
                     </tr>
                     {% endfor %}
                 </tbody>
@@ -41,4 +50,68 @@
         </div>
     </div>
 </div>
+
+<!-- Modal Sửa Bộ phận -->
+<div class="modal fade" id="editDepartmentModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Sửa Thông tin Bộ phận</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="editDepartmentForm" method="POST">
+                <div class="modal-body">
+                    <input type="hidden" id="edit_dept_id" name="dept_id">
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Mã bộ phận</label>
+                        <input type="text" class="form-control" id="edit_code" readonly>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Tên bộ phận <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="edit_name" name="name" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Mô tả</label>
+                        <textarea class="form-control" id="edit_description" name="description" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function editDepartment(id, code, name, description) {
+    document.getElementById('edit_dept_id').value = id;
+    document.getElementById('edit_code').value = code;
+    document.getElementById('edit_name').value = name;
+    document.getElementById('edit_description').value = description;
+    
+    document.getElementById('editDepartmentForm').action = '/admin/departments/update/' + id;
+    
+    new bootstrap.Modal(document.getElementById('editDepartmentModal')).show();
+}
+
+function deleteDepartment(id, code, userCount, equipmentCount) {
+    if (userCount > 0 || equipmentCount > 0) {
+        alert('Không thể xóa bộ phận "' + code + '" vì còn ' + userCount + ' người dùng và ' + equipmentCount + ' thiết bị đang thuộc bộ phận này.');
+        return;
+    }
+    
+    if (confirm('Bạn có chắc chắn muốn xóa bộ phận "' + code + '"?')) {
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '/admin/departments/delete/' + id;
+        document.body.appendChild(form);
+        form.submit();
+    }
+}
+</script>
 {% endblock %}

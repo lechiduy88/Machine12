@@ -1,0 +1,78 @@
+
+{% extends "base.html" %}
+
+{% block title %}Sửa Thiết bị{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h4 class="mb-0"><i class="fas fa-edit me-2"></i>Sửa Thông tin Thiết bị</h4>
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Tên thiết bị <span class="text-danger">*</span></label>
+                    <input type="text" name="name" class="form-control" value="{{ equipment.name }}" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Mã thiết bị <span class="text-danger">*</span></label>
+                    <input type="text" name="code" class="form-control" value="{{ equipment.code }}" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Vị trí</label>
+                    <input type="text" name="location" class="form-control" value="{{ equipment.location or '' }}">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Hãng sản xuất</label>
+                    <input type="text" name="manufacturer" class="form-control" value="{{ equipment.manufacturer or '' }}">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Nước sản xuất</label>
+                    <input type="text" name="country" class="form-control" value="{{ equipment.country or '' }}">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Quy cách</label>
+                    <input type="text" name="specifications" class="form-control" value="{{ equipment.specifications or '' }}">
+                </div>
+            </div>
+
+            {% if current_user.is_admin() %}
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Bộ phận quản lý</label>
+                    <select name="department_id" class="form-select">
+                        <option value="">Chọn bộ phận...</option>
+                        {% for dept in departments %}
+                        <option value="{{ dept.id }}" {% if equipment.department_id == dept.id %}selected{% endif %}>
+                            {{ dept.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="mb-3">
+                <label class="form-label">Ghi chú</label>
+                <textarea name="notes" class="form-control" rows="3">{{ equipment.notes or '' }}</textarea>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save me-2"></i>Cập nhật
+                </button>
+                <a href="{{ url_for('manage_equipments') }}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Quay lại
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

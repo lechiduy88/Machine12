@@ -10,6 +10,10 @@
             <i class="fas fa-cogs me-1"></i>
             Quản lý loại máy & hạng mục
         </a>
+        <a href="{{ url_for('manage_equipments') }}" class="btn btn-outline-success">
+            <i class="fas fa-tools me-1"></i>
+            Quản lý thiết bị
+        </a>
     </div>
 </div>
 
@@ -86,8 +90,8 @@
                 <thead class="table-dark">
                     <tr>
                         <th scope="col" class="text-center" style="width: 5%;">STT</th>
-                        <th scope="col" style="width: 12%;">Mã máy</th>
-                        <th scope="col" style="width: 20%;">Tên máy</th>
+                        <th scope="col" style="width: 12%;">Tên máy</th>
+                        <th scope="col" style="width: 20%;">Mã máy</th>
                         <th scope="col" style="width: 12%;">Loại máy</th>
                         <th scope="col" style="width: 13%;">Lần kiểm tra gần nhất</th>
                         <th scope="col" style="width: 10%;">Chu kỳ kiểm tra</th>
@@ -102,9 +106,9 @@
                             {{ (equipments_pagination.page - 1) * equipments_pagination.per_page + loop.index }}
                         </td>
                         <td>
-                            <strong class="text-primary">{{ equipment.code }}</strong>
+                            <strong class="text-primary">{{ equipment.name }}</strong>
                         </td>
-                        <td>{{ equipment.name }}</td>
+                        <td>{{ equipment.code }}</td>
                         <td>
                             {% if equipment.machine_type %}
                             <span class="badge bg-info">{{ equipment.machine_type.name }}</span>

@@ -21,10 +21,10 @@ class User(UserMixin, db.Model):
     __tablename__ = 'user'
 
     id = db.Column(db.Integer, primary_key=True)
-    username = db.Column(db.String(64), unique=True, nullable=False)
-    password = db.Column(db.String(256), nullable=False)  # Đổi từ password_hash thành password
-    full_name = db.Column(db.String(100))
-    role = db.Column(db.String(20), default='user')  # 'admin' hoặc 'user'
+    username = db.Column(db.Unicode(64), unique=True, nullable=False)
+    password = db.Column(db.Unicode(256), nullable=False)  # Đổi từ password_hash thành password
+    full_name = db.Column(db.Unicode(100))
+    role = db.Column(db.Unicode(20), default='user')  # 'admin' hoặc 'user'
     department_id = db.Column(db.Integer, db.ForeignKey('department.id'), nullable=True)
     is_active = db.Column(db.Boolean, default=True)
     created_at = db.Column(db.DateTime, default=get_current_time)
@@ -47,8 +47,8 @@ class Department(db.Model):
     __tablename__ = 'department'
 
     id = db.Column(db.Integer, primary_key=True)
-    code = db.Column(db.String(50), unique=True, nullable=False)
-    name = db.Column(db.String(200), nullable=False)
+    code = db.Column(db.Unicode(50), unique=True, nullable=False)
+    name = db.Column(db.Unicode(200), nullable=False)
     description = db.Column(db.Text)
     created_at = db.Column(db.DateTime, default=get_current_time)
 
@@ -62,10 +62,10 @@ class MachineType(db.Model):
     __tablename__ = 'machine_type'
 
     id = db.Column(db.Integer, primary_key=True)
-    code = db.Column(db.String(50), unique=True, nullable=False)
-    name = db.Column(db.String(200), nullable=False)
+    code = db.Column(db.Unicode(50), unique=True, nullable=False)
+    name = db.Column(db.Unicode(200), nullable=False)
     description = db.Column(db.Text)
-    maintenance_cycle = db.Column(db.String(100))  # Chu kỳ kiểm tra bảo dưỡng
+    maintenance_cycle = db.Column(db.Unicode(100))  # Chu kỳ kiểm tra bảo dưỡng
     general_content = db.Column(db.Text)  # Nội dung tổng quát
     department_id = db.Column(db.Integer, db.ForeignKey('department.id'), nullable=True)  # Bộ phận tạo loại máy
     created_at = db.Column(db.DateTime, default=get_current_time)
@@ -81,14 +81,14 @@ class Equipment(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.Unicode(200), nullable=False)
-    code = db.Column(db.String(50), unique=True, nullable=False)
+    code = db.Column(db.Unicode(50), unique=True, nullable=False)
     description = db.Column(db.Text)
-    location = db.Column(db.String(100))
-    maintenance_cycle = db.Column(db.String(100,collation='SQL_Latin1_General_CP1_CI_AS'))  # Chu kỳ kiểm tra bảo dưỡng
-    machine_group = db.Column(db.String(100))  # Nhóm máy cũ - sẽ được thay thế bởi machine_type_id
+    location = db.Column(db.Unicode(100))
+    maintenance_cycle = db.Column(db.Unicode(100))  # Chu kỳ kiểm tra bảo dưỡng
+    machine_group = db.Column(db.Unicode(100))  # Nhóm máy cũ - sẽ được thay thế bởi machine_type_id
     machine_type_id = db.Column(db.Integer, db.ForeignKey('machine_type.id'), nullable=True)  # Khóa ngoại đến MachineType
     department_id = db.Column(db.Integer, db.ForeignKey('department.id'), nullable=True)  # Bộ phận quản lý thiết bị
-    qr_code = db.Column(db.String(500))  # Đường dẫn file QR code
+    qr_code = db.Column(db.Unicode(500))  # Đường dẫn file QR code
     created_at = db.Column(db.DateTime, default=get_current_time)
 
     # Relationships
@@ -103,10 +103,10 @@ class InspectionCriteria(db.Model):
     __tablename__ = 'inspection_criteria'
 
     id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(200), nullable=False)  # Hạng mục kiểm tra
-    evaluation_standard = db.Column(db.Text, nullable=False)  # Tiêu chuẩn đánh giá
-    evaluation_method = db.Column(db.Text, nullable=False)  # Phương pháp kiểm tra bảo dưỡng
-    machine_group = db.Column(db.String(100))  # Nhóm máy cũ - sẽ được thay thế bởi machine_types
+    name = db.Column(db.Unicode(200), nullable=False)  # Hạng mục kiểm tra
+    evaluation_standard = db.Column(db.Unicode(200), nullable=False)  # Tiêu chuẩn đánh giá
+    evaluation_method = db.Column(db.Unicode(200), nullable=False)  # Phương pháp kiểm tra bảo dưỡng
+    machine_group = db.Column(db.Unicode(100))  # Nhóm máy cũ - sẽ được thay thế bởi machine_types
     is_global = db.Column(db.Boolean, default=False)  # Tiêu chuẩn áp dụng cho tất cả loại máy
     order = db.Column(db.Integer, default=0)
     created_at = db.Column(db.DateTime, default=get_current_time)
@@ -123,7 +123,7 @@ class InspectionRecord(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     equipment_id = db.Column(db.Integer, db.ForeignKey('equipment.id'), nullable=False)
     inspection_date = db.Column(db.DateTime, nullable=False, default=get_current_time)
-    inspector_name = db.Column(db.String(100))
+    inspector_name = db.Column(db.Unicode(100))
     notes = db.Column(db.Text)
     created_at = db.Column(db.DateTime, default=get_current_time)
 
@@ -138,10 +138,11 @@ class InspectionResult(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     record_id = db.Column(db.Integer, db.ForeignKey('inspection_record.id'), nullable=False)
     criteria_id = db.Column(db.Integer, db.ForeignKey('inspection_criteria.id'), nullable=False)
+    equipment_code = db.Column(db.Unicode(100))  # Mã thiết bị
     actual_issue = db.Column(db.Text)  # Ghi chép thực tế vấn đề
     root_cause = db.Column(db.Text)    # Nguyên nhân
     countermeasure = db.Column(db.Text)  # Đối sách
-    responsible_person = db.Column(db.String(100))  # Bộ người thực hiện
+    responsible_person = db.Column(db.Unicode(100))  # Bộ người thực hiện
     countermeasure_deadline = db.Column(db.Date)  # Thời gian thực hiện đối sách
     evaluation_before = db.Column(db.Boolean)  # Đánh giá trước khi thực hiện đối sách
     evaluation_after = db.Column(db.Boolean)   # Đánh giá sau khi thực hiện đối sách
@@ -153,6 +154,19 @@ class ExternalEquipment(db.Model):
     __tablename__ = 'external_equipment'
 
     id = db.Column(db.Integer, primary_key=True)
-    code = db.Column(db.String(50), unique=True, nullable=False)  # Mã máy
-    name = db.Column(db.String(200), nullable=False)  # Tên máy
+    code = db.Column(db.Unicode(50), unique=True, nullable=False)  # Mã số thiết bị
+    name = db.Column(db.Unicode(200), nullable=False)  # Tên thiết bị
+    location = db.Column(db.Unicode(200))  # Vị trí
+    manufacturer = db.Column(db.Unicode(100))  # Hãng sản xuất
+    country = db.Column(db.Unicode(100))  # Nước sản xuất
+    specifications = db.Column(db.Unicode(200))  # Quy cách
+    purpose = db.Column(db.Unicode(200))  # Mục đích sử dụng
+    usage_date = db.Column(db.Unicode(50))  # Ngày mua vào
+    start_date = db.Column(db.Unicode(50))  # Ngày SD
+    department_usage = db.Column(db.Unicode(100))  # Bộ phận sử dụng
+    department_id = db.Column(db.Integer, db.ForeignKey('department.id'), nullable=True)  # Bộ phận quản lý
+    notes = db.Column(db.Text)  # Ghi chú
     created_at = db.Column(db.DateTime, default=get_current_time)
+    
+    # Relationships
+    department = db.relationship('Department', backref='external_equipments', lazy=True)

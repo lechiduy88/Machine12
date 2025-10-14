@@ -31,10 +31,11 @@ app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1,
                         x_host=1)  # needed for url_for to generate with https
 # setup a secret key, required by sessions
 # setup a secret key, required by sessions
+
+
 app.secret_key = os.environ.get("SESSION_SECRET") or "a secret key"
-# configure the database for PostgreSQL
 app.config["SQLALCHEMY_DATABASE_URI"] = (
-    "mssql+pyodbc://duy:Lechiduy2002!@192.168.20.7/MachineMaintenance?driver=ODBC+Driver+17+for+SQL+Server&charset=utf8"
+    "mssql+pyodbc://duy:Lechiduy2002!@192.168.20.7/MachineMaintenance?driver=ODBC+Driver+17+for+SQL+Server"
 )
 app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
     "pool_recycle": 300,
@@ -76,6 +77,13 @@ def after_request(response):
     if response.content_type and 'text/html' in response.content_type:
         response.headers['Content-Type'] = 'text/html; charset=utf-8'
     return response
+
+
+@app.errorhandler(400)
+def handle_bad_request(e):
+    """Handle SSL handshake errors and other 400 errors"""
+    # Bỏ qua SSL handshake errors
+    return '', 400
 
 
 # Decorator để kiểm tra admin
@@ -157,6 +165,47 @@ def generate_qr_code(equipment_code, equipment_id=None):
         return None
 
 
+@app.route('/init-admin', methods=['GET', 'POST'])
+def init_admin():
+    """Trang khởi tạo admin đầu tiên"""
+    # Kiểm tra xem đã có admin chưa
+    existing_admin = models.User.query.filter_by(role='admin').first()
+    if existing_admin:
+        flash('Hệ thống đã có tài khoản admin. Vui lòng đăng nhập.', 'info')
+        return redirect(url_for('login'))
+    
+    if request.method == 'POST':
+        username = request.form.get('username', '').strip()
+        password = request.form.get('password', '')
+        full_name = request.form.get('full_name', '').strip()
+        
+        if not username or not password:
+            flash('Vui lòng nhập tên đăng nhập và mật khẩu.', 'error')
+            return render_template('init_admin.html')
+        
+        # Kiểm tra username đã tồn tại chưa
+        existing_user = models.User.query.filter_by(username=username).first()
+        if existing_user:
+            flash('Tên đăng nhập đã tồn tại.', 'error')
+            return render_template('init_admin.html')
+        
+        # Tạo tài khoản admin
+        admin_user = models.User()
+        admin_user.username = username
+        admin_user.set_password(password)
+        admin_user.full_name = full_name or 'Administrator'
+        admin_user.role = 'admin'
+        admin_user.is_active = True
+        
+        db.session.add(admin_user)
+        db.session.commit()
+        
+        flash(f'Đã tạo tài khoản admin "{username}" thành công! Vui lòng đăng nhập.', 'success')
+        return redirect(url_for('login'))
+    
+    return render_template('init_admin.html')
+
+
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     """Trang đăng nhập"""
@@ -186,6 +235,43 @@ def login():
             flash('Tên đăng nhập hoặc mật khẩu không đúng.', 'error')
 
     return render_template('login.html')
+
+
+@app.route('/change-password', methods=['GET', 'POST'])
+@login_required
+def change_password():
+    """Đổi mật khẩu cho user hiện tại"""
+    if request.method == 'POST':
+        current_password = request.form.get('current_password', '')
+        new_password = request.form.get('new_password', '')
+        confirm_password = request.form.get('confirm_password', '')
+        
+        # Kiểm tra mật khẩu hiện tại
+        if not current_user.check_password(current_password):
+            flash('Mật khẩu hiện tại không đúng!', 'error')
+            return render_template('change_password.html')
+        
+        # Kiểm tra mật khẩu mới
+        if len(new_password) < 6:
+            flash('Mật khẩu mới phải có ít nhất 6 ký tự!', 'error')
+            return render_template('change_password.html')
+        
+        # Kiểm tra xác nhận mật khẩu
+        if new_password != confirm_password:
+            flash('Mật khẩu xác nhận không khớp!', 'error')
+            return render_template('change_password.html')
+        
+        # Cập nhật mật khẩu
+        try:
+            current_user.set_password(new_password)
+            db.session.commit()
+            flash('Đổi mật khẩu thành công!', 'success')
+            return redirect(url_for('index'))
+        except Exception as e:
+            db.session.rollback()
+            flash(f'Lỗi khi đổi mật khẩu: {str(e)}', 'error')
+    
+    return render_template('change_password.html')
 
 
 @app.route('/logout')
@@ -237,7 +323,7 @@ def index():
             pass
 
     # Lấy danh sách thiết bị với phân trang
-    equipments_pagination = query.order_by(models.Equipment.code).paginate(
+    equipments_pagination = query.order_by(models.Equipment.name).paginate(
         page=page, per_page=per_page, error_out=False)
 
     # Lấy lần kiểm tra gần nhất cho mỗi thiết bị
@@ -345,6 +431,9 @@ def submit_inspection():
     db.session.add(inspection_record)
     db.session.flush()  # To get the ID
 
+    # Lấy mã thiết bị từ form
+    equipment_code_input = request.form.get('equipment_code_input', '')
+
     # Lưu từng tiêu chí đánh giá - lấy từ evaluation_before hoặc evaluation_after
     criteria_ids = [
         key.split('_', 2)[2] for key in request.form.keys()
@@ -359,6 +448,7 @@ def submit_inspection():
         result = models.InspectionResult()
         result.record_id = inspection_record.id
         result.criteria_id = criteria_id
+        result.equipment_code = equipment_code_input
         result.actual_issue = request.form.get(f'actual_issue_{criteria_id}',
                                                '')
         result.root_cause = request.form.get(f'root_cause_{criteria_id}', '')
@@ -403,6 +493,7 @@ def inspection_history():
 
     # Lấy tham số tìm kiếm
     equipment_code = request.args.get('equipment_code', '').strip()
+    equipment_name = request.args.get('equipment_name', '').strip()
     start_date = request.args.get('start_date', '').strip()
     end_date = request.args.get('end_date', '').strip()
 
@@ -422,6 +513,11 @@ def inspection_history():
     if equipment_code:
         query = query.filter(
             models.Equipment.code.ilike(f'%{equipment_code}%'))
+    
+        # Tìm kiếm theo tên thiết bị
+    if equipment_name:
+        query = query.filter(
+            models.Equipment.name.ilike(f'%{equipment_name}%'))
 
     # Tìm kiếm theo khoảng ngày
     if start_date:
@@ -453,9 +549,9 @@ def inspection_history():
                            records=records,
                            total_records=total_records,
                            equipment_code=equipment_code,
+                           equipment_name=equipment_name,
                            start_date=start_date,
                            end_date=end_date)
-
 
 @app.route('/inspection_results')
 @login_required
@@ -934,7 +1030,7 @@ def api_equipment_by_machine_type(machine_type_id):
             else:
                 query = query.filter_by(id=-1)  # Không có quyền xem gì
 
-        equipments = query.order_by(models.Equipment.code).all()
+        equipments = query.order_by(models.Equipment.name).all()
 
         results = []
         for equipment in equipments:
@@ -954,61 +1050,35 @@ def api_equipment_by_machine_type(machine_type_id):
 @app.route('/api/external-equipment/all')
 @login_required
 def api_external_equipment_all():
-    """API lấy tất cả thiết bị từ SQL Server database (ASTMB table)"""
-    import pymssql
-
+    """API lấy tất cả thiết bị từ bảng external_equipment theo phân quyền"""
     try:
-        # Thông tin kết nối SQL Server
-        server = '192.168.20.201'
-        database = 'VPIC1_NEW'
-        username = 'sa'
-        password = 'dsc@123'
-
-        print(f"Đang kết nối SQL Server: {server}/{database}")
-
-        # Kết nối đến SQL Server database với charset UTF-8
-        conn = pymssql.connect(
-            server=server,
-            user=username,
-            password=password,
-            database=database,
-            charset='UTF-8',  # Chỉ định charset UTF-8
-            timeout=10,
-            login_timeout=10
-        )
-
-        cursor = conn.cursor(as_dict=True)
-
-        # Truy vấn dữ liệu từ bảng ASTMB: MB001 là mã máy, MB002 là tên máy
-        cursor.execute("SELECT MB001, MB002 FROM ASTMB ORDER BY MB001")
+        # Lọc theo phân quyền bộ phận
+        query = models.ExternalEquipment.query
+        
+        if not current_user.is_admin():
+            if current_user.department_id:
+                # User thường chỉ thấy thiết bị của bộ phận mình
+                query = query.filter_by(department_id=current_user.department_id)
+            else:
+                # User không có bộ phận, không thấy gì
+                query = query.filter_by(id=-1)
+        
+        external_equipments = query.order_by(models.ExternalEquipment.name).all()
 
         results = []
-        row_count = 0
-        for row in cursor:
-            # Xử lý encoding cho dữ liệu từ SQL Server
-            code = row['MB001'].strip() if row['MB001'] else ''
-            name = row['MB002'].strip() if row['MB002'] else ''
-
-            # Tạo ID duy nhất cho mỗi thiết bị từ SQL Server
+        for equipment in external_equipments:
             results.append({
-                'id': row_count + 1,  # ID tạm thời
-                'code': code,
-                'name': name
+                'id': equipment.id,
+                'code': equipment.code,
+                'name': equipment.name,
+                'department_name': equipment.department.name if equipment.department else None
             })
-            row_count += 1
 
-        cursor.close()
-        conn.close()
-
-        print(f"Đã tải {row_count} thiết bị từ bảng ASTMB")
+        print(f"Đã tải {len(results)} thiết bị từ bảng external_equipment")
 
         return {'success': True, 'external_equipments': results}
-    except pymssql.Error as e:
-        error_msg = f'Lỗi SQL Server: {str(e)}'
-        print(error_msg)
-        return {'success': False, 'message': error_msg}
     except Exception as e:
-        error_msg = f'Lỗi: {str(e)}'
+        error_msg = f'Lỗi khi tải dữ liệu: {str(e)}'
         print(error_msg)
         return {'success': False, 'message': error_msg}
 
@@ -1228,16 +1298,21 @@ def api_comprehensive_save():
                 if qr_path:
                     equipment.qr_code = qr_path
 
-        # Import thiết bị từ SQL Server (dữ liệu gửi lên là mã máy)
+        # Import thiết bị từ bảng external_equipment sang bảng equipment
         imported_count = 0
         updated_count = 0
-        for equipment_code in external_equipment_ids:
-            if not equipment_code:
+        for external_equipment_id in external_equipment_ids:
+            if not external_equipment_id:
                 continue
 
-            # Kiểm tra xem thiết bị đã tồn tại chưa
+            # Lấy thông tin từ bảng external_equipment
+            external_equipment = models.ExternalEquipment.query.get(external_equipment_id)
+            if not external_equipment:
+                continue
+
+            # Kiểm tra xem thiết bị đã tồn tại trong bảng equipment chưa
             existing_equipment = models.Equipment.query.filter_by(
-                code=equipment_code).first()
+                code=external_equipment.code).first()
 
             if existing_equipment:
                 # Nếu thiết bị đã tồn tại, cập nhật machine_type và maintenance_cycle
@@ -1257,55 +1332,29 @@ def api_comprehensive_save():
 
                 updated_count += 1
             else:
-                # Lấy thông tin từ SQL Server để tạo thiết bị mới
-                import pyodbc
-                try:
-                    conn_str = (
-                        f'DRIVER={{ODBC Driver 17 for SQL Server}};'
-                        f'SERVER=192.168.20.201;'
-                        f'DATABASE=VPIC1_NEW;'
-                        f'UID=sa;'
-                        f'PWD=dsc@123;'
-                        f'CHARSET=UTF8;'
-                    )
-                    conn = pyodbc.connect(conn_str, timeout=5)
-                    cursor = conn.cursor()
-                    cursor.execute("SELECT MB001, MB002 FROM ASTMB WHERE MB001 = ?", (equipment_code,))
-                    row = cursor.fetchone()
-                    cursor.close()
-                    conn.close()
+                # Tạo thiết bị mới từ dữ liệu external_equipment
+                new_equipment = models.Equipment()
+                new_equipment.code = external_equipment.code
+                new_equipment.name = external_equipment.name
+                new_equipment.machine_type_id = machine_type.id
+                new_equipment.maintenance_cycle = machine_type.maintenance_cycle
 
-                    if row:
-                        # pyodbc tự động decode UTF-8 đúng cách
-                        code = row.MB001.strip() if row.MB001 else equipment_code
-                        name = row.MB002.strip() if row.MB002 else 'Thiết bị từ SQL Server'
+                # Gán bộ phận cho thiết bị mới
+                if not current_user.is_admin():
+                    new_equipment.department_id = current_user.department_id
+                else:
+                    if machine_type.department_id:
+                        new_equipment.department_id = machine_type.department_id
 
-                        # Tạo thiết bị mới
-                        new_equipment = models.Equipment()
-                        new_equipment.code = code
-                        new_equipment.name = name
-                        new_equipment.machine_type_id = machine_type.id
-                        new_equipment.maintenance_cycle = machine_type.maintenance_cycle
+                db.session.add(new_equipment)
+                db.session.flush()
 
-                        # Gán bộ phận cho thiết bị mới
-                        if not current_user.is_admin():
-                            new_equipment.department_id = current_user.department_id
-                        else:
-                            if machine_type.department_id:
-                                new_equipment.department_id = machine_type.department_id
+                # Tạo QR code
+                qr_path = generate_qr_code(new_equipment.code, new_equipment.id)
+                if qr_path:
+                    new_equipment.qr_code = qr_path
 
-                        db.session.add(new_equipment)
-                        db.session.flush()
-
-                        # Tạo QR code
-                        qr_path = generate_qr_code(new_equipment.code, new_equipment.id)
-                        if qr_path:
-                            new_equipment.qr_code = qr_path
-
-                        imported_count += 1
-                except Exception as e:
-                    print(f"Lỗi khi import thiết bị {equipment_code}: {str(e)}")
-                    continue
+                imported_count += 1
 
         db.session.commit()
 
@@ -1888,6 +1937,58 @@ def create_user():
     return render_template('create_user.html', departments=departments)
 
 
+@app.route('/admin/users/update/<int:user_id>', methods=['POST'])
+@admin_required
+def update_user(user_id):
+    """Cập nhật thông tin người dùng"""
+    try:
+        user = models.User.query.get_or_404(user_id)
+        
+        user.full_name = request.form.get('full_name', '').strip()
+        user.role = request.form.get('role', 'user')
+        
+        department_id = request.form.get('department_id')
+        user.department_id = int(department_id) if department_id else None
+        
+        is_active = request.form.get('is_active', 'true')
+        user.is_active = is_active == 'true'
+        
+        # Đổi mật khẩu nếu có
+        new_password = request.form.get('password', '').strip()
+        if new_password:
+            user.set_password(new_password)
+        
+        db.session.commit()
+        flash(f'Đã cập nhật thông tin người dùng {user.username} thành công!', 'success')
+    except Exception as e:
+        db.session.rollback()
+        flash(f'Lỗi khi cập nhật người dùng: {str(e)}', 'error')
+    
+    return redirect(url_for('manage_users'))
+
+
+@app.route('/admin/users/delete/<int:user_id>', methods=['POST'])
+@admin_required
+def delete_user(user_id):
+    """Xóa người dùng"""
+    try:
+        if user_id == current_user.id:
+            flash('Không thể xóa chính mình!', 'error')
+            return redirect(url_for('manage_users'))
+        
+        user = models.User.query.get_or_404(user_id)
+        username = user.username
+        
+        db.session.delete(user)
+        db.session.commit()
+        flash(f'Đã xóa người dùng {username} thành công!', 'success')
+    except Exception as e:
+        db.session.rollback()
+        flash(f'Lỗi khi xóa người dùng: {str(e)}', 'error')
+    
+    return redirect(url_for('manage_users'))
+
+
 @app.route('/admin/departments')
 @admin_required
 def manage_departments():
@@ -1929,6 +2030,52 @@ def create_department():
         return redirect(url_for('manage_departments'))
 
     return render_template('create_department.html')
+
+
+@app.route('/admin/departments/update/<int:dept_id>', methods=['POST'])
+@admin_required
+def update_department(dept_id):
+    """Cập nhật thông tin bộ phận"""
+    try:
+        dept = models.Department.query.get_or_404(dept_id)
+        
+        dept.name = request.form.get('name', '').strip()
+        dept.description = request.form.get('description', '').strip()
+        
+        if not dept.name:
+            flash('Tên bộ phận là bắt buộc!', 'error')
+            return redirect(url_for('manage_departments'))
+        
+        db.session.commit()
+        flash(f'Đã cập nhật bộ phận {dept.code} thành công!', 'success')
+    except Exception as e:
+        db.session.rollback()
+        flash(f'Lỗi khi cập nhật bộ phận: {str(e)}', 'error')
+    
+    return redirect(url_for('manage_departments'))
+
+
+@app.route('/admin/departments/delete/<int:dept_id>', methods=['POST'])
+@admin_required
+def delete_department(dept_id):
+    """Xóa bộ phận"""
+    try:
+        dept = models.Department.query.get_or_404(dept_id)
+        
+        # Kiểm tra xem bộ phận có người dùng hoặc thiết bị không
+        if len(dept.users) > 0 or len(dept.equipments) > 0:
+            flash(f'Không thể xóa bộ phận {dept.code} vì còn {len(dept.users)} người dùng và {len(dept.equipments)} thiết bị!', 'error')
+            return redirect(url_for('manage_departments'))
+        
+        code = dept.code
+        db.session.delete(dept)
+        db.session.commit()
+        flash(f'Đã xóa bộ phận {code} thành công!', 'success')
+    except Exception as e:
+        db.session.rollback()
+        flash(f'Lỗi khi xóa bộ phận: {str(e)}', 'error')
+    
+    return redirect(url_for('manage_departments'))
 
 
 @app.route('/admin/import-equipment')
@@ -1994,39 +2141,246 @@ def update_machine_type(machine_type_id):
 @app.route('/api/machine-types/<int:machine_type_id>', methods=['DELETE'])
 @login_required
 def delete_machine_type(machine_type_id):
-    """API xóa loại máy"""
+    """API xóa loại máy - xóa hạng mục và gỡ liên kết thiết bị"""
     try:
         machine_type = models.MachineType.query.get_or_404(machine_type_id)
 
-        # Kiểm tra xem loại máy có đang được sử dụng bởi thiết bị nào không
-        equipments_count = models.Equipment.query.filter_by(
-            machine_type_id=machine_type_id).count()
-        if equipments_count > 0:
-            return {
-                'success':
-                False,
-                'message':
-                f'Không thể xóa loại máy này vì có {equipments_count} thiết bị đang sử dụng!'
-            }
+        # Kiểm tra quyền xóa
+        if not current_user.is_admin():
+            if machine_type.department_id != current_user.department_id and machine_type.department_id is not None:
+                return {
+                    'success': False,
+                    'message': 'Bạn không có quyền xóa loại máy này!'
+                }
 
-        # Kiểm tra xem loại máy có đang được sử dụng bởi hạng mục kiểm tra nào không
-        criteria_count = models.InspectionCriteria.query.filter(
-            models.InspectionCriteria.machine_types.any(
-                id=machine_type_id)).count()
-        if criteria_count > 0:
-            return {
-                'success':
-                False,
-                'message':
-                f'Không thể xóa loại máy này vì có {criteria_count} hạng mục kiểm tra đang liên kết!'
-            }
+        # 1. Lấy tất cả hạng mục kiểm tra liên quan đến loại máy này
+        criteria_to_process = models.InspectionCriteria.query.filter(
+            models.InspectionCriteria.machine_types.any(id=machine_type_id)
+        ).all()
+        
+        deleted_criteria_count = 0
+        for criteria in criteria_to_process:
+            # Nếu hạng mục chỉ thuộc loại máy này, cần xóa hẳn
+            if len(criteria.machine_types) == 1:
+                # QUAN TRỌNG: Xóa tất cả InspectionResult liên quan đến criteria này trước
+                results_to_delete = models.InspectionResult.query.filter_by(criteria_id=criteria.id).all()
+                for result in results_to_delete:
+                    db.session.delete(result)
+                
+                # Sau đó mới xóa criteria
+                db.session.delete(criteria)
+                deleted_criteria_count += 1
+            else:
+                # Nếu hạng mục còn thuộc loại máy khác, chỉ gỡ liên kết
+                criteria.machine_types.remove(machine_type)
 
+        # 2. Gỡ liên kết thiết bị (chuyển về trạng thái chưa phân loại)
+        equipments = models.Equipment.query.filter_by(machine_type_id=machine_type_id).all()
+        for equipment in equipments:
+            equipment.machine_type_id = None
+            equipment.maintenance_cycle = None
+
+        # 3. Xóa loại máy
         db.session.delete(machine_type)
         db.session.commit()
-        return {'success': True, 'message': 'Đã xóa loại máy thành công!'}
+
+        return {
+            'success': True,
+            'message': f'Đã xóa loại máy thành công! (Đã xóa {deleted_criteria_count} hạng mục và gỡ liên kết {len(equipments)} thiết bị)'
+        }
     except Exception as e:
         db.session.rollback()
         return {'success': False, 'message': f'Lỗi khi xóa loại máy: {str(e)}'}
+
+
+@app.route('/manage/equipments')
+@login_required
+def manage_equipments():
+    """Trang quản lý thiết bị với phân quyền bộ phận"""
+        # Lấy tham số tìm kiếm
+    search_code = request.args.get('search_code', '').strip()
+    search_name = request.args.get('search_name', '').strip()
+    query = models.ExternalEquipment.query
+    
+    # Lọc theo phân quyền bộ phận
+    if not current_user.is_admin():
+        if current_user.department_id:
+            # User thường chỉ thấy thiết bị của bộ phận mình
+            query = query.filter_by(department_id=current_user.department_id)
+        else:
+            # User không có bộ phận, không thấy gì
+            query = query.filter_by(id=-1)
+
+    if search_code:
+        query = query.filter(models.ExternalEquipment.code.ilike(f'%{search_code}%'))
+    
+    # Tìm kiếm theo tên thiết bị
+    if search_name:
+        query = query.filter(models.ExternalEquipment.name.ilike(f'%{search_name}%'))
+
+    equipments = query.order_by(models.ExternalEquipment.name).all()
+    return render_template('manage_equipments.html', 
+                        equipments=equipments, 
+                            search_code=search_code,
+                            search_name=search_name)
+
+
+@app.route('/manage/equipments/add', methods=['GET', 'POST'])
+@login_required
+def add_equipment_manage():
+    """Thêm thiết bị mới với phân quyền"""
+    if request.method == 'POST':
+        try:
+            # Kiểm tra mã thiết bị đã tồn tại chưa
+            code = request.form.get('code', '').strip()
+            existing = models.ExternalEquipment.query.filter_by(code=code).first()
+            if existing:
+                flash(f'Mã thiết bị "{code}" đã tồn tại!', 'error')
+                departments = models.Department.query.order_by(models.Department.name).all()
+                return render_template('add_equipment_manage.html', departments=departments)
+            
+            equipment = models.ExternalEquipment(
+                code=code,
+                name=request.form.get('name', '').strip(),
+                location=request.form.get('location', '').strip(),
+                manufacturer=request.form.get('manufacturer', '').strip(),
+                country=request.form.get('country', '').strip(),
+                specifications=request.form.get('specifications', '').strip(),
+                purpose=request.form.get('purpose', '').strip(),
+                usage_date=request.form.get('usage_date', '').strip(),
+                start_date=request.form.get('start_date', '').strip(),
+                department_usage=request.form.get('department_usage', '').strip(),
+                notes=request.form.get('notes', '').strip()
+            )
+            
+            # Gán bộ phận quản lý
+            if current_user.is_admin():
+                department_id = request.form.get('department_id')
+                if department_id and department_id != '':
+                    equipment.department_id = int(department_id)
+            else:
+                # User thường tự động gán vào bộ phận của mình
+                equipment.department_id = current_user.department_id
+            
+            if not equipment.code or not equipment.name:
+                flash('Mã thiết bị và tên thiết bị là bắt buộc!', 'error')
+                departments = models.Department.query.order_by(models.Department.name).all()
+                return render_template('add_equipment_manage.html', departments=departments)
+            
+            db.session.add(equipment)
+            db.session.commit()
+            flash('Đã thêm thiết bị thành công!', 'success')
+            return redirect(url_for('manage_equipments'))
+        except Exception as e:
+            db.session.rollback()
+            flash(f'Lỗi khi thêm thiết bị: {str(e)}', 'error')
+    
+    departments = models.Department.query.order_by(models.Department.name).all()
+    return render_template('add_equipment_manage.html', departments=departments)
+
+
+@app.route('/manage/equipments/edit/<int:equipment_id>', methods=['GET', 'POST'])
+@login_required
+def edit_equipment_manage(equipment_id):
+    """Sửa thông tin thiết bị với phân quyền"""
+    equipment = models.ExternalEquipment.query.get_or_404(equipment_id)
+    
+    # Kiểm tra quyền truy cập
+    if not current_user.is_admin():
+        if not current_user.department_id or equipment.department_id != current_user.department_id:
+            flash('Bạn không có quyền chỉnh sửa thiết bị này.', 'error')
+            return redirect(url_for('manage_equipments'))
+    
+    if request.method == 'POST':
+        try:
+            equipment.code = request.form.get('code', '').strip()
+            equipment.name = request.form.get('name', '').strip()
+            equipment.location = request.form.get('location', '').strip()
+            equipment.manufacturer = request.form.get('manufacturer', '').strip()
+            equipment.country = request.form.get('country', '').strip()
+            equipment.specifications = request.form.get('specifications', '').strip()
+            equipment.purpose = request.form.get('purpose', '').strip()
+            equipment.usage_date = request.form.get('usage_date', '').strip()
+            equipment.start_date = request.form.get('start_date', '').strip()
+            equipment.department_usage = request.form.get('department_usage', '').strip()
+            equipment.notes = request.form.get('notes', '').strip()
+            
+            # Admin có thể thay đổi bộ phận
+            if current_user.is_admin():
+                department_id = request.form.get('department_id')
+                if department_id and department_id != '':
+                    equipment.department_id = int(department_id)
+            
+            if not equipment.code or not equipment.name:
+                flash('Mã thiết bị và tên thiết bị là bắt buộc!', 'error')
+                departments = models.Department.query.order_by(models.Department.name).all()
+                return render_template('edit_equipment_manage.html', equipment=equipment, departments=departments)
+            
+            db.session.commit()
+            flash('Đã cập nhật thiết bị thành công!', 'success')
+            return redirect(url_for('manage_equipments'))
+        except Exception as e:
+            db.session.rollback()
+            flash(f'Lỗi khi cập nhật thiết bị: {str(e)}', 'error')
+    
+    departments = models.Department.query.order_by(models.Department.name).all()
+    return render_template('edit_equipment_manage.html', equipment=equipment, departments=departments)
+
+
+@app.route('/manage/equipments/delete/<int:equipment_id>', methods=['POST'])
+@login_required
+def delete_equipment_manage(equipment_id):
+    """Xóa thiết bị với phân quyền"""
+    try:
+        equipment = models.ExternalEquipment.query.get_or_404(equipment_id)
+        
+        # Kiểm tra quyền truy cập
+        if not current_user.is_admin():
+            if not current_user.department_id or equipment.department_id != current_user.department_id:
+                flash('Bạn không có quyền xóa thiết bị này.', 'error')
+                return redirect(url_for('manage_equipments'))
+        
+        db.session.delete(equipment)
+        db.session.commit()
+        flash('Đã xóa thiết bị thành công!', 'success')
+    except Exception as e:
+        db.session.rollback()
+        flash(f'Lỗi khi xóa thiết bị: {str(e)}', 'error')
+    
+    return redirect(url_for('manage_equipments'))
+
+
+# Giữ lại route admin cũ để tương thích ngược
+@app.route('/external-equipment')
+@login_required
+@admin_required
+def manage_external_equipment():
+    """Trang quản lý thiết bị bên ngoài - chuyển hướng đến route mới"""
+    return redirect(url_for('manage_equipments'))
+
+
+@app.route('/external-equipment/add', methods=['GET', 'POST'])
+@login_required
+@admin_required
+def add_external_equipment():
+    """Chuyển hướng đến route mới"""
+    return redirect(url_for('add_equipment_manage'))
+
+
+@app.route('/external-equipment/edit/<int:equipment_id>', methods=['GET', 'POST'])
+@login_required
+@admin_required
+def edit_external_equipment(equipment_id):
+    """Chuyển hướng đến route mới"""
+    return redirect(url_for('edit_equipment_manage', equipment_id=equipment_id))
+
+
+@app.route('/external-equipment/delete/<int:equipment_id>', methods=['POST'])
+@login_required
+@admin_required
+def delete_external_equipment(equipment_id):
+    """Chuyển hướng đến route mới"""
+    return redirect(url_for('delete_equipment_manage', equipment_id=equipment_id))
 
 
 if __name__ == '__main__':

@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khởi tạo Admin - Hệ thống Kiểm tra Bảo dưỡng</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .init-container {
+            max-width: 500px;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .init-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+        }
+
+        .init-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .init-header i {
+            font-size: 50px;
+            color: #dc3545;
+            margin-bottom: 15px;
+        }
+
+        .init-header h2 {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-control {
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+            padding: 12px;
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+
+        .btn-create {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            width: 100%;
+            color: white;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .btn-create:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+        }
+
+        .alert-warning {
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="init-container">
+        <div class="init-card">
+            <div class="init-header">
+                <i class="fas fa-user-shield"></i>
+                <h2>Khởi tạo Admin</h2>
+                <p class="text-muted">Tạo tài khoản quản trị viên đầu tiên</p>
+            </div>
+
+            <div class="alert alert-warning" role="alert">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                <strong>Lưu ý:</strong> Trang này chỉ dùng để tạo tài khoản admin đầu tiên. Sau khi tạo xong, vui lòng đăng nhập và tạo các user khác qua giao diện quản trị.
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ 'danger' if category == 'error' else 'info' if category == 'info' else 'success' }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('init_admin') }}" accept-charset="UTF-8">
+                <div class="mb-3">
+                    <label for="username" class="form-label"><i class="fas fa-user me-2"></i>Tên đăng nhập <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="username" name="username" required autofocus>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label"><i class="fas fa-lock me-2"></i>Mật khẩu <span class="text-danger">*</span></label>
+                    <input type="password" class="form-control" id="password" name="password" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="full_name" class="form-label"><i class="fas fa-id-card me-2"></i>Họ và tên</label>
+                    <input type="text" class="form-control" id="full_name" name="full_name">
+                </div>
+
+                <button type="submit" class="btn btn-create">
+                    <i class="fas fa-user-plus me-2"></i>Tạo tài khoản Admin
+                </button>
+            </form>
+
+            <div class="text-center mt-3">
+                <a href="{{ url_for('login') }}" class="text-muted">
+                    <i class="fas fa-arrow-left me-2"></i>Quay lại đăng nhập
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
